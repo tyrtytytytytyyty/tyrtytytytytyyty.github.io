@@ -45,6 +45,11 @@
    "id": "clothes",
    "name": "Clothes",
    "blurb": "Everyday basics, size S"
+  },
+  {
+   "id": "smart",
+   "name": "Smart Room",
+   "blurb": "Lights and gadgets his assistant can control"
   }
  ],
  "items": [
@@ -858,6 +863,21 @@
     "hollister-crew-charcoal-3.jpg",
     "hollister-crew-charcoal-4.jpg"
    ]
+  },
+  {
+   "id": "wiz-bulbs",
+   "category": "smart",
+   "name": "Philips Smart Color Bulbs (WiZ), 4-pack",
+   "price": 29.99,
+   "store": "Target",
+   "url": "https://www.target.com/p/philips-4pk-smart-60w-a19-color/-/A-94354314",
+   "desc": "Four color-changing Wi-Fi light bulbs for his room (regular lamp/ceiling base). No hub needed. His computer can turn them on, dim them and change the color.",
+   "images": [
+    "wiz-bulbs-1.jpg",
+    "wiz-bulbs-2.jpg",
+    "wiz-bulbs-3.jpg"
+   ],
+   "checked": "Nov 28"
   }
  ]
 }
