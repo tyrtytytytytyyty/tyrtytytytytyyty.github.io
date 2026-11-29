@@ -19,7 +19,7 @@
   {
    "id": "record",
    "name": "Record Setup",
-   "blurb": "Turntable, amp and a speaker kit to build"
+   "blurb": "Turntable, speakers and a DIY Wi-Fi streamer"
   },
   {
    "id": "bench",
@@ -243,59 +243,72 @@
    "tier": "nice"
   },
   {
-   "id": "mk-kit",
+   "id": "edifier-r1280t",
    "category": "record",
-   "name": "Dayton Audio MK KIT Bookshelf Speaker Kit (pair)",
-   "price": 99.98,
-   "store": "Parts Express",
-   "url": "https://www.parts-express.com/MK-KIT-Bookshelf-Speaker-Kit-Pair-with-Knock-Down-Wooden-Cabinet-300-7149",
-   "note": "Out of stock at Parts Express on Nov 27, expected back Jan 22, 2027; the only seller found.",
-   "desc": "A pair of speakers he builds himself from matched drivers, crossovers and flat-pack wooden cabinets. A build project that ends in real speakers.",
-   "images": [
-    "mk-kit-1.jpg",
-    "mk-kit-2.jpg",
-    "mk-kit-3.jpg",
-    "mk-kit-4.jpg"
-   ],
-   "checked": "Nov 27",
-   "tier": "want"
-  },
-  {
-   "id": "fosi-bt20a-pro",
-   "category": "record",
-   "name": "Fosi Audio BT20A Pro Amplifier",
-   "price": 84.99,
+   "name": "Edifier R1280T Powered Bookshelf Speakers",
+   "price": 109.99,
    "store": "Amazon",
-   "url": "https://www.amazon.com/dp/B07JVFY27T",
-   "desc": "A compact stereo amplifier with Bluetooth that powers the speakers and takes wired and wireless inputs.",
+   "url": "https://www.amazon.com/dp/B016P9HJIA",
+   "note": "Ships from Amazon, sold by Edifier Online Store; in stock Nov 28 (Cyber Monday price, list $149.99). No Bluetooth: it needs the streamer below to play from a phone or Mac.",
+   "desc": "A pair of powered speakers with the amplifier built in, so no separate amp or speaker wire is needed. Two RCA inputs, bass and treble knobs, a remote, and all the cables in the box, including a 3.5 mm-to-RCA cable.",
    "images": [
-    "fosi-bt20a-pro-1.jpg",
-    "fosi-bt20a-pro-2.jpg",
-    "fosi-bt20a-pro-3.jpg",
-    "fosi-bt20a-pro-4.jpg"
+    "r1280t-1.jpg",
+    "r1280t-2.jpg",
+    "r1280t-3.jpg",
+    "r1280t-4.jpg"
    ],
-   "alt": {
-    "store": "Fosi Audio",
-    "url": "https://fosiaudio.com/products/bt20a-pro-2-channel-bluetooth-power-amplifier"
-   },
-   "checked": "Nov 27",
-   "note": "Sold by Fosi Audio and shipped by Amazon. Fosi's own store lists it at $99.99.",
-   "tier": "want"
+   "checked": "Nov 28",
+   "tier": "want",
+   "goes_with": [
+    "pi-zero-2-w-kit",
+    "pcm5100-dac",
+    "microsd-32gb"
+   ]
   },
   {
-   "id": "speaker-wire-50ft",
+   "id": "pcm5100-dac",
    "category": "record",
-   "name": "14 AWG Speaker Wire, 50 ft",
-   "price": 39.98,
-   "store": "Parts Express",
-   "url": "https://www.parts-express.com/Consolidated-50-ft.-14-AWG-Power-Speaker-Wire-Red-Black-101-792",
-   "desc": "50 feet of red and black copper wire that connects the amplifier to the speakers.",
+   "name": "Adafruit PCM5100 I2S DAC",
+   "price": 3.95,
+   "store": "Adafruit",
+   "url": "https://www.adafruit.com/product/6251",
+   "note": "In stock Nov 28. It has a 3.5 mm line-out jack on the board, so the 3.5 mm-to-RCA cable that comes with the Edifier R1280T covers the connection; no extra cable needed.",
+   "desc": "A small board that turns the Pi's digital audio into a clean line-level signal. With a Pi Zero 2 W it becomes a Wi-Fi music streamer, so his phone or Mac can play to the speakers.",
    "images": [
-    "speaker-wire-50ft-1.jpg",
-    "speaker-wire-50ft-2.jpg"
+    "pcm5100-dac-1.jpg",
+    "pcm5100-dac-2.jpg",
+    "pcm5100-dac-3.jpg",
+    "pcm5100-dac-4.jpg"
    ],
-   "checked": "Nov 27",
-   "tier": "want"
+   "checked": "Nov 28",
+   "tier": "want",
+   "goes_with": [
+    "pi-zero-2-w-kit",
+    "edifier-r1280t",
+    "microsd-32gb"
+   ]
+  },
+  {
+   "id": "microsd-32gb",
+   "category": "record",
+   "name": "SanDisk Ultra 32GB microSD Card",
+   "price": 18.89,
+   "store": "Amazon",
+   "url": "https://www.amazon.com/dp/B00M55C0NS",
+   "note": "In stock Nov 28; ships from Amazon but sold by a third-party seller (LET'S BUY). The Pi Zero kit does not include a card.",
+   "desc": "The memory card the Pi Zero 2 W boots from and keeps its software on. The kit comes without one.",
+   "images": [
+    "microsd-32gb-1.jpg",
+    "microsd-32gb-2.jpg",
+    "microsd-32gb-3.jpg",
+    "microsd-32gb-4.jpg"
+   ],
+   "checked": "Nov 28",
+   "tier": "want",
+   "goes_with": [
+    "pi-zero-2-w-kit",
+    "pcm5100-dac"
+   ]
   },
   {
    "id": "logic-analyzer",
@@ -471,7 +484,10 @@
    "tier": "top",
    "goes_with": [
     "pi-camera-module-3",
-    "camera-cable-22-15"
+    "camera-cable-22-15",
+    "pcm5100-dac",
+    "microsd-32gb",
+    "edifier-r1280t"
    ]
   },
   {
