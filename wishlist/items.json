@@ -262,7 +262,7 @@
    "goes_with": [
     "pi-zero-2-w-kit",
     "pcm5100-dac",
-    "microsd-32gb"
+    "microsd-64gb"
    ]
   },
   {
@@ -285,17 +285,17 @@
    "goes_with": [
     "pi-zero-2-w-kit",
     "edifier-r1280t",
-    "microsd-32gb"
+    "microsd-64gb"
    ]
   },
   {
-   "id": "microsd-32gb",
+   "id": "microsd-64gb",
    "category": "record",
-   "name": "SanDisk Ultra 32GB microSD Card",
-   "price": 18.89,
+   "name": "SanDisk Ultra 64GB microSD Card",
+   "price": 21.99,
    "store": "Amazon",
-   "url": "https://www.amazon.com/dp/B00M55C0NS",
-   "note": "In stock Nov 28; ships from Amazon but sold by a third-party seller (LET'S BUY). The Pi Zero kit does not include a card.",
+   "url": "https://www.amazon.com/dp/B0G8KLQ64L",
+   "note": "Ships from and sold by Amazon.com; in stock Nov 28. The Pi Zero kit does not include a card.",
    "desc": "The memory card the Pi Zero 2 W boots from and keeps its software on. The kit comes without one.",
    "images": [
     "microsd-32gb-1.jpg",
@@ -350,10 +350,9 @@
    "id": "mac-mini",
    "category": "computer",
    "name": "Mac mini (M6, 16GB, 256GB)",
-   "price": 799.0,
-   "store": "Apple Education Store",
-   "url": "https://www.apple.com/us-edu/shop/buy-mac/mac-mini",
-   "note": "Apple Education Store price; $899 at the regular Apple Store.",
+   "price": 779.0,
+   "store": "Amazon",
+   "url": "https://www.amazon.com/dp/B0HGGJZ92H",
    "desc": "Apple Mac mini with the M6 chip, 12-core CPU, 12-core GPU, 16GB memory and 256GB storage.",
    "images": [
     "mac-mini-1.jpg",
@@ -361,11 +360,7 @@
     "mac-mini-3.jpg",
     "mac-mini-4.jpg"
    ],
-   "alt": {
-    "store": "Best Buy",
-    "url": "https://www.bestbuy.com/product/apple-mac-mini-desktop-m6-chip-16gb-memory-256gb-ssd-silver/JJGCQYQLWR"
-   },
-   "checked": "Nov 27",
+   "checked": "Nov 28",
    "tier": "top"
   },
   {
@@ -486,7 +481,7 @@
     "pi-camera-module-3",
     "camera-cable-22-15",
     "pcm5100-dac",
-    "microsd-32gb",
+    "microsd-64gb",
     "edifier-r1280t"
    ]
   },
