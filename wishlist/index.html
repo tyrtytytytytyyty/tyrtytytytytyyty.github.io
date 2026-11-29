@@ -66,13 +66,27 @@ h2{font-size:24px;line-height:1.2;letter-spacing:-.01em;margin:2px 0 14px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
 .chip{border:1px solid var(--border);background:var(--surface);border-radius:999px;padding:4px 12px;font-size:14px}
 .note{color:var(--muted);font-size:14px;margin-top:12px}
+.tier-h{font-size:15px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;color:var(--muted);margin:22px 0 10px;display:flex;align-items:center;gap:8px}
+.tier-h:first-of-type{margin-top:4px}
+.tier-h .dot{width:10px;height:10px;border-radius:50%;background:var(--border)}
+.tier-h.top .dot{background:var(--accent)}.tier-h.top{color:var(--text)}
+.badge{display:inline-block;border-radius:999px;padding:3px 12px;font-size:13px;font-weight:700;margin-bottom:10px;border:1px solid var(--border);color:var(--muted);background:var(--surface)}
+.badge.top{background:var(--accent);color:var(--accent-text);border-color:var(--accent)}
+.together{margin-top:22px;padding:14px;border:1px solid var(--border);border-radius:14px;background:var(--surface)}
+.together h3{font-size:16px;margin-bottom:10px}
+.tg{display:flex;align-items:center;gap:12px;min-height:56px;padding:6px 0;text-decoration:none;border-top:1px solid var(--border)}
+.tg:first-of-type{border-top:0}
+.tg .t{width:48px;height:48px;flex:0 0 48px;background:var(--photo);border-radius:8px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.tg .t img{width:100%;height:100%;object-fit:contain}
+.tg .n{flex:1;min-width:0;font-size:15px;font-weight:600;line-height:1.3}
+.tg .p{color:var(--muted);font-size:14px;white-space:nowrap}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header class="top">
     <h1>Christmas Wishlist</h1>
-    <p class="sub">Tap a category to see ideas.</p>
+    <p class="sub">Starts with what he wants most. Tap a category for the rest.</p>
   </header>
   <main id="app" aria-live="polite"></main>
 </div>
@@ -83,13 +97,24 @@ h2{font-size:24px;line-height:1.2;letter-spacing:-.01em;margin:2px 0 14px}
   function usd(n){return '$'+Number(n).toFixed(2)}
   function priceText(it){return it.price==null?'Check price':usd(it.price)}
   function itemsIn(c){return data.items.filter(function(i){return i.category===c})}
+  var TIERS=[['top','Top priority'],['want','Want'],['nice','Nice to have']];
+  function tierOf(it){return it.tier==='top'||it.tier==='want'?it.tier:'nice'}
+  function tierRank(t){return t==='top'?0:t==='want'?1:2}
+  function tierLabel(t){return TIERS[tierRank(t)][1]}
+  function byId(id){return data.items.filter(function(x){return x.id===id})[0]}
+  function cardHtml(it){return '<a class="card" href="#/i/'+it.id+'"><div class="ph">'+thumb(it)+'</div><div class="meta"><div class="nm">'+esc(it.name)+'</div><div class="pr">'+priceText(it)+'</div></div></a>'}
   function img(it,n){return 'img/'+it.images[n||0]}
   function thumb(it){return (it.images&&it.images.length)?'<img src="'+img(it)+'" alt="" loading="lazy">':'<span class="noimg">Photo coming soon</span>'}
 
   function home(){
     document.title='Christmas Wishlist';
-    var h='<div class="grid">';
-    data.categories.forEach(function(c){
+    var tops=data.items.filter(function(i){return tierOf(i)==='top'});
+    var h='';
+    if(tops.length){h+='<div class="tier-h top"><span class="dot"></span>Most wanted</div><div class="grid">';tops.forEach(function(it){h+=cardHtml(it)});h+='</div><div class="tier-h"><span class="dot"></span>Browse by category</div>';}
+    h+='<div class="grid">';
+    var cats=data.categories.map(function(c,k){var b=3;itemsIn(c.id).forEach(function(i){b=Math.min(b,tierRank(tierOf(i)))});return {c:c,b:b,k:k}});
+    cats.sort(function(a,b){return a.b-b.b||a.k-b.k});
+    cats.forEach(function(o){var c=o.c;
       var its=itemsIn(c.id);
       if(!its.length){
         h+='<a class="card cat soon" href="#/c/'+c.id+'"><div class="ph">Coming soon</div><div class="meta"><div class="nm">'+esc(c.name)+'</div></div></a>';
@@ -108,11 +133,13 @@ h2{font-size:24px;line-height:1.2;letter-spacing:-.01em;margin:2px 0 14px}
     var h='<a class="crumb" href="#/">&#8592; All categories</a><h2>'+esc(c.name)+'</h2>'+(c.blurb?'<p class="sub" style="margin:-8px 0 14px">'+esc(c.blurb)+'</p>':'');
     if(!its.length){ h+='<p class="empty">Coming soon.</p>'; }
     else{
-      h+='<div class="grid">';
-      its.forEach(function(it){
-        h+='<a class="card" href="#/i/'+it.id+'"><div class="ph">'+thumb(it)+'</div><div class="meta"><div class="nm">'+esc(it.name)+'</div><div class="pr">'+priceText(it)+'</div></div></a>';
+      TIERS.forEach(function(t){
+        var g=its.filter(function(i){return tierOf(i)===t[0]});
+        if(!g.length) return;
+        h+='<div class="tier-h '+t[0]+'"><span class="dot"></span>'+t[1]+'</div><div class="grid">';
+        g.forEach(function(it){h+=cardHtml(it)});
+        h+='</div>';
       });
-      h+='</div>';
     }
     app.innerHTML=h;
   }
@@ -135,13 +162,19 @@ h2{font-size:24px;line-height:1.2;letter-spacing:-.01em;margin:2px 0 14px}
       imgs.forEach(function(f,i){h+='<button type="button" aria-label="Show image '+(i+1)+'" data-i="'+i+'"'+(i===0?' class="on"':'')+'><img src="img/'+f+'" alt=""></button>'});
       h+='</div>';
     }
-    h+='<div class="info"><h2>'+esc(it.name)+'</h2><p class="desc">'+esc(it.desc)+'</p>';
+    h+='<div class="info"><span class="badge '+tierOf(it)+'">'+tierLabel(tierOf(it))+'</span><h2>'+esc(it.name)+'</h2><p class="desc">'+esc(it.desc)+'</p>';
     if(it.colors&&it.colors.length){h+='<div class="chips" aria-label="Colors">';it.colors.forEach(function(c){h+='<span class="chip">'+esc(c)+'</span>'});h+='</div>';}
     h+='<p class="price">'+priceText(it)+'</p>';
     if(it.note) h+='<p class="note">'+esc(it.note)+'</p>';
     h+='<a class="buy" href="'+esc(it.url)+'" target="_blank" rel="noopener noreferrer">Buy at '+esc(it.store)+'</a>';
     if(it.alt&&it.alt.url) h+='<a class="buy alt" href="'+esc(it.alt.url)+'" target="_blank" rel="noopener noreferrer">Also at '+esc(it.alt.store)+'</a>';
     h+='<p class="small">Price checked '+esc(it.checked||data.checked)+'</p>';
+    var gw=(it.goes_with||[]).map(byId).filter(Boolean);
+    if(gw.length){
+      h+='<div class="together"><h3>If you\'re buying this, also get:</h3>';
+      gw.forEach(function(g){h+='<a class="tg" href="#/i/'+g.id+'"><span class="t">'+((g.images&&g.images.length)?'<img src="img/'+g.images[0]+'" alt="">':'')+'</span><span class="n">'+esc(g.name)+'</span><span class="p">'+priceText(g)+'</span></a>'});
+      h+='</div>';
+    }
     h+='</div>';
     app.innerHTML=h;
     if(multi) wire(imgs.length);
