@@ -50,6 +50,11 @@
    "id": "smart",
    "name": "Smart Room",
    "blurb": "Lights and gadgets his assistant can control"
+  },
+  {
+   "id": "fragrance",
+   "name": "Fragrance",
+   "blurb": "Small sample sets so he can try scents before buying a full bottle"
   }
  ],
  "items": [
@@ -1039,6 +1044,53 @@
    "goes_with": [
     "pi5-kit"
    ]
+  },
+  {
+   "id": "jpg-mini-set",
+   "category": "fragrance",
+   "name": "Jean Paul Gaultier Miniature Set for Him",
+   "price": 59,
+   "store": "Jean Paul Gaultier",
+   "url": "https://www.jeanpaulgaultier.com/us/en_US/p/gift-sets/miniature-set-for-him-gift-set-000000000065227938",
+   "desc": "A boxed set of three small 0.24 oz bottles: Scandal Pour Homme, Le Male Elixir and Le Beau. He can try these Gaultier scents before deciding on a full bottle.",
+   "images": [
+    "jpg-mini-set-1.jpg"
+   ],
+   "checked": "Nov 30",
+   "tier": "want",
+   "goes_with": []
+  },
+  {
+   "id": "macys-twelve-days-him",
+   "category": "fragrance",
+   "name": "Twelve Days of Scents for Him Gift Set",
+   "price": 40,
+   "store": "Macy's",
+   "url": "https://www.macys.com/shop/product/created-for-macys-twelve-days-of-scents-for-him-gift-set?ID=28610165",
+   "desc": "A box of small sample vials from a dozen men's designer scents, including Burberry, Prada, Valentino, Armani and Yves Saint Laurent. It lets him sample lots of different brands to see what he likes.",
+   "images": [
+    "macys-twelve-days-him-1.jpg",
+    "macys-twelve-days-him-2.jpg",
+    "macys-twelve-days-him-3.jpg"
+   ],
+   "checked": "Nov 30",
+   "tier": "want",
+   "goes_with": []
+  },
+  {
+   "id": "zoologist-greatest-hits",
+   "category": "fragrance",
+   "name": "Zoologist \"Greatest Hits\" Sample Set",
+   "price": 144,
+   "store": "Zoologist Perfumes",
+   "url": "https://zoologistperfumes.com/products/zoologist-perfumes-greatest-hits-sample-set-2026-q2",
+   "desc": "A set of 20 small samples of Zoologist's most popular animal-themed perfumes, so he can find which ones he likes. It's sold directly by the maker.",
+   "images": [
+    "zoologist-greatest-hits-1.jpg"
+   ],
+   "checked": "Nov 30",
+   "tier": "want",
+   "goes_with": []
   }
  ]
 }
