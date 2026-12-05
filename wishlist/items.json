@@ -89,8 +89,8 @@
     {
       "id": "lipo-500mah",
       "category": "wearbuddy",
-      "name": "500 mAh Rechargeable Battery",
-      "price": 7.95,
+      "name": "500 mAh Rechargeable Battery ×2",
+      "price": 15.9,
       "store": "Adafruit",
       "url": "https://www.adafruit.com/product/1578",
       "desc": "A small rechargeable lithium-polymer battery with built-in protection. It powers the wearable without a cable and is small enough for a wrist or waist unit.",
@@ -104,7 +104,8 @@
       "tier": "top",
       "goes_with": [
         "feather-esp32s3"
-      ]
+      ],
+      "note": "$7.95 each, two wanted."
     },
     {
       "id": "feather-esp32s3",
@@ -267,24 +268,6 @@
       ]
     },
     {
-      "id": "piezo-buzzer",
-      "category": "computer",
-      "name": "Piezo Buzzer",
-      "price": 1.5,
-      "store": "Adafruit",
-      "url": "https://www.adafruit.com/product/160",
-      "desc": "A small, loud buzzer that beeps when a Raspberry Pi sends it a signal. It will play alert sounds for his room dashboard.",
-      "images": [
-        "piezo-buzzer-1.jpg",
-        "piezo-buzzer-3.jpg"
-      ],
-      "checked": "Nov 28",
-      "tier": "top",
-      "goes_with": [
-        "pi5-kit"
-      ]
-    },
-    {
       "id": "at-lp120xusb",
       "category": "record",
       "name": "Audio-Technica AT-LP120XUSB Turntable",
@@ -409,6 +392,49 @@
       "checked": "Dec 4 (unverified)",
       "tier": "nice",
       "goes_with": []
+    },
+    {
+      "id": "pi-camera-module-3",
+      "category": "cameras",
+      "name": "Raspberry Pi Camera Module 3 ×2",
+      "price": 58.5,
+      "store": "Adafruit",
+      "url": "https://www.adafruit.com/product/5657",
+      "note": "$29.25 each, two wanted.",
+      "desc": "A 12-megapixel camera with autofocus that plugs into a Raspberry Pi. One will watch his 3D printer for layer-by-layer timelapses and the other will look down at papers to scan them.",
+      "images": [
+        "pi-camera-module-3-1.jpg",
+        "pi-camera-module-3-2.jpg",
+        "pi-camera-module-3-3.jpg",
+        "pi-camera-module-3-4.jpg"
+      ],
+      "checked": "Nov 27",
+      "tier": "top",
+      "goes_with": [
+        "camera-cable-22-15",
+        "pi-zero-2-w-kit"
+      ]
+    },
+    {
+      "id": "camera-cable-22-15",
+      "category": "cameras",
+      "name": "Camera Cable, 22-pin to 15-pin ×2",
+      "price": 5.4,
+      "store": "Adafruit",
+      "url": "https://www.adafruit.com/product/5818",
+      "note": "$2.70 each, two wanted.",
+      "desc": "A thin flat cable that connects the camera to the small camera port on a Raspberry Pi 5 or Pi Zero.",
+      "images": [
+        "camera-cable-22-15-1.jpg",
+        "camera-cable-22-15-2.jpg",
+        "camera-cable-22-15-3.jpg",
+        "camera-cable-22-15-4.jpg"
+      ],
+      "checked": "Nov 27",
+      "tier": "top",
+      "goes_with": [
+        "pi-camera-module-3"
+      ]
     }
   ],
   "cut": [
@@ -552,49 +578,6 @@
       ],
       "checked": "Nov 27",
       "tier": "want"
-    },
-    {
-      "id": "pi-camera-module-3",
-      "category": "cameras",
-      "name": "Raspberry Pi Camera Module 3 ×2",
-      "price": 58.5,
-      "store": "Adafruit",
-      "url": "https://www.adafruit.com/product/5657",
-      "note": "$29.25 each, two wanted.",
-      "desc": "A 12-megapixel camera with autofocus that plugs into a Raspberry Pi. One will watch his 3D printer for layer-by-layer timelapses and the other will look down at papers to scan them.",
-      "images": [
-        "pi-camera-module-3-1.jpg",
-        "pi-camera-module-3-2.jpg",
-        "pi-camera-module-3-3.jpg",
-        "pi-camera-module-3-4.jpg"
-      ],
-      "checked": "Nov 27",
-      "tier": "top",
-      "goes_with": [
-        "camera-cable-22-15",
-        "pi-zero-2-w-kit"
-      ]
-    },
-    {
-      "id": "camera-cable-22-15",
-      "category": "cameras",
-      "name": "Camera Cable, 22-pin to 15-pin ×2",
-      "price": 5.4,
-      "store": "Adafruit",
-      "url": "https://www.adafruit.com/product/5818",
-      "note": "$2.70 each, two wanted.",
-      "desc": "A thin flat cable that connects the camera to the small camera port on a Raspberry Pi 5 or Pi Zero.",
-      "images": [
-        "camera-cable-22-15-1.jpg",
-        "camera-cable-22-15-2.jpg",
-        "camera-cable-22-15-3.jpg",
-        "camera-cable-22-15-4.jpg"
-      ],
-      "checked": "Nov 27",
-      "tier": "top",
-      "goes_with": [
-        "pi-camera-module-3"
-      ]
     },
     {
       "id": "servo-mg90d",
@@ -1088,6 +1071,24 @@
       "checked": "Nov 30",
       "tier": "want",
       "goes_with": []
+    },
+    {
+      "id": "piezo-buzzer",
+      "category": "computer",
+      "name": "Piezo Buzzer",
+      "price": 1.5,
+      "store": "Adafruit",
+      "url": "https://www.adafruit.com/product/160",
+      "desc": "A small, loud buzzer that beeps when a Raspberry Pi sends it a signal. It will play alert sounds for his room dashboard.",
+      "images": [
+        "piezo-buzzer-1.jpg",
+        "piezo-buzzer-3.jpg"
+      ],
+      "checked": "Nov 28",
+      "tier": "top",
+      "goes_with": [
+        "pi5-kit"
+      ]
     }
   ],
   "cut_note": "Cut 2026-12-04 to fit Dad's $2,000 budget; hidden from the site, kept here."
