@@ -25,6 +25,11 @@
       "id": "printing",
       "name": "3D Printing",
       "blurb": "Filament for his printer"
+    },
+    {
+      "id": "smart",
+      "name": "Smart Lights",
+      "blurb": "Color bulbs for his room"
     }
   ],
   "items": [
@@ -206,30 +211,6 @@
       ]
     },
     {
-      "id": "pi5-kit",
-      "category": "computer",
-      "name": "Raspberry Pi 5 Starter Kit (4GB)",
-      "price": 179.99,
-      "store": "Vilros",
-      "url": "https://vilros.com/products/raspberry-pi-5-4gb-basic-starter-kit",
-      "desc": "A Raspberry Pi 5 (4GB) with a 27W power supply, a 32GB SD card with the operating system already installed, and an actively cooled aluminum case. A small Linux computer for projects and learning.",
-      "images": [
-        "pi5-kit-1.jpg",
-        "pi5-kit-2.jpg",
-        "pi5-kit-3.jpg",
-        "pi5-kit-4.jpg"
-      ],
-      "checked": "Nov 27",
-      "tier": "top",
-      "goes_with": [
-        "pi-touch-display-10",
-        "usb-mic",
-        "piezo-buzzer",
-        "respeaker-xvf3800",
-        "edifier-r1280t"
-      ]
-    },
-    {
       "id": "pi-touch-display-10",
       "category": "screens",
       "name": "Raspberry Pi Touch Display 2, 10.1 inch",
@@ -246,7 +227,7 @@
       "checked": "Nov 27",
       "tier": "top",
       "goes_with": [
-        "pi5-kit"
+        "pi5-board"
       ]
     },
     {
@@ -288,7 +269,7 @@
       "checked": "Nov 28",
       "tier": "want",
       "goes_with": [
-        "pi5-kit",
+        "pi5-board",
         "respeaker-xvf3800",
         "pcm5100-dac"
       ]
@@ -311,7 +292,7 @@
       "checked": "Nov 28",
       "tier": "want",
       "goes_with": [
-        "pi5-kit",
+        "pi5-board",
         "edifier-r1280t"
       ]
     },
@@ -334,7 +315,7 @@
       "tier": "top",
       "goes_with": [
         "camera-cable-22-15",
-        "pi5-kit"
+        "pi5-board"
       ]
     },
     {
@@ -379,20 +360,21 @@
       "id": "respeaker-xvf3800",
       "category": "computer",
       "name": "reSpeaker XMOS XVF3800 4-Mic Array (USB)",
-      "price": 54.9,
-      "store": "Seeed Studio",
-      "url": "https://www.seeedstudio.com/ReSpeaker-XVF3800-USB-Mic-Array-p-6488.html",
+      "price": 79.9,
+      "store": "Amazon (sold by Seeed Studio Official)",
+      "url": "https://www.amazon.com/dp/B0GVJ5YQ58",
       "desc": "A USB microphone made of four mics that cancels echo and can tell which direction a voice is coming from. It replaces the tiny mic for his room dashboard, and solves the same problem MEEDIE does: hearing him clearly over music.",
-      "note": "Seeed page SKU 101991441 (USB firmware, bare board, no case). Page shows $54.90 but does not show a stock count; shipping and duties are extra.",
+      "note": "Seeed's own store would not ship to the US, so this is the Amazon listing sold by \"Seeed Studio Official\": USB version, 4-mic XVF3800, WITH a case ($79.90, in stock, ships by Amazon). Delivery shows Jan 23-25 (after Christmas). Cheaper bare-board Amazon option: NGW Electronics $89.99, so this is the cheapest US source found. Digi-Key, Mouser, Adafruit and SparkFun do not carry it.",
       "images": [
-        "respeaker-xvf3800-1.jpg",
-        "respeaker-xvf3800-2.jpg",
-        "respeaker-xvf3800-3.jpg"
+        "respeaker-xvf3800-us-1.jpg",
+        "respeaker-xvf3800-us-2.jpg",
+        "respeaker-xvf3800-us-3.jpg"
       ],
       "checked": "Dec 5",
       "tier": "top",
       "goes_with": [
-        "pi5-kit",
+        "pi5-board",
+        "pi-zero-2-wh-kit",
         "edifier-r1280t"
       ]
     },
@@ -430,21 +412,139 @@
       "goes_with": []
     },
     {
-      "id": "neopixel-ring-16",
+      "id": "pi5-board",
       "category": "computer",
-      "name": "NeoPixel Ring, 16 x WS2812 5050 RGB LED",
-      "price": 9.95,
-      "store": "Adafruit",
-      "url": "https://www.adafruit.com/product/1463",
-      "desc": "A ring of 16 color LEDs you control one at a time, for MEEDIE's per-mic lights shining through its frosted top.",
-      "note": "In stock Dec 5. Adafruit says the LEDs may be WS2812B or SK6812, which work the same.",
+      "name": "Raspberry Pi 5 (4GB), board only",
+      "price": 110.0,
+      "store": "CanaKit",
+      "url": "https://www.canakit.com/raspberry-pi-5-4gb.html",
+      "desc": "The brain of the wall Second Brain Dashboard: a small Linux computer. He only needs the board; the power supply, cooler and memory card are listed next to it.",
+      "note": "CanaKit shows the 4GB board at $110.00 with Add to Cart on Dec 5. Cheaper than the Amazon CanaKit kit ($179.99) once the parts are added up. Adafruit ($130) and PiShop ($110) were out of stock.",
       "images": [
-        "neopixel-ring-16-1.jpg",
-        "neopixel-ring-16-2.jpg"
+        "pi5-board-1.jpg",
+        "pi5-board-2.jpg"
+      ],
+      "tier": "top",
+      "goes_with": [
+        "pi5-psu-27w",
+        "pi5-active-cooler",
+        "microsd-64gb",
+        "pi-touch-display-10"
+      ],
+      "checked": "Dec 5"
+    },
+    {
+      "id": "pi5-psu-27w",
+      "category": "computer",
+      "name": "Raspberry Pi 5 Power Supply (27W USB-C)",
+      "price": 12.95,
+      "store": "CanaKit",
+      "url": "https://www.canakit.com/official-raspberry-pi-5-power-supply-27w-usb-c.html",
+      "desc": "The official 27-watt USB-C power supply the Pi 5 needs.",
+      "note": "Official Raspberry Pi supply, black, $12.95 on CanaKit Dec 5.",
+      "images": [
+        "pi5-psu-27w-1.jpg"
+      ],
+      "tier": "top",
+      "goes_with": [
+        "pi5-board"
+      ],
+      "checked": "Dec 5"
+    },
+    {
+      "id": "pi5-active-cooler",
+      "category": "computer",
+      "name": "Raspberry Pi 5 Active Cooler",
+      "price": 11.95,
+      "store": "CanaKit",
+      "url": "https://www.canakit.com/raspberry-pi-5-active-cooler.html",
+      "desc": "A small heatsink with a fan that clips onto the Pi 5 so it stays cool running all day.",
+      "note": "In stock on CanaKit Dec 5.",
+      "images": [
+        "pi5-active-cooler-1.jpg"
+      ],
+      "tier": "top",
+      "goes_with": [
+        "pi5-board"
+      ],
+      "checked": "Dec 5"
+    },
+    {
+      "id": "pi-zero-2-wh-kit",
+      "category": "computer",
+      "name": "Raspberry Pi Zero 2 W Starter Kit (pre-soldered header)",
+      "price": 89.95,
+      "store": "CanaKit",
+      "url": "https://www.canakit.com/raspberry-pi-zero-2-w-starter-kit.html",
+      "desc": "A tiny Wi-Fi computer for MEEDIE, with its memory card, power supply, case and cables, and the pin header already soldered on.",
+      "note": "CanaKit \"Starter Kit with Pre-Soldered Header\" (SKU PI-Z2WH-STR32-C4-BLK), $89.95, Add to Cart Dec 5. Pick that variant on the page; the plain kits are sold out. The header IS soldered (needed for the NeoPixels). Same page lists a 32GB microSD, 2.5A micro-USB power supply and case with the Starter kit; CanaKit does not list the header kit contents separately, so check the cart. The Amazon CanaKit MAX kit is $109.99 with no soldered header.",
+      "images": [
+        "pi-zero-2-wh-kit-1.jpg",
+        "pi-zero-2-wh-kit-2.jpg"
+      ],
+      "tier": "top",
+      "goes_with": [
+        "respeaker-xvf3800",
+        "neopixel-strip-30-1m"
+      ],
+      "checked": "Dec 5"
+    },
+    {
+      "id": "neopixel-strip-30-1m",
+      "category": "computer",
+      "name": "Adafruit NeoPixel LED Strip, 30 LED/m, Black, 1 meter",
+      "price": 16.95,
+      "store": "Adafruit",
+      "url": "https://www.adafruit.com/product/1460",
+      "desc": "A flexible strip of color LEDs you control one at a time. Cut to fit around the edge of MEEDIE under its frosted top.",
+      "note": "Pick \"1 meter\" ($16.95), 6 in stock Dec 5. MEEDIE is about 127 x 127 mm, a perimeter of about 508 mm: half a meter is about 15 LEDs around the edge, and the full meter covers it twice. The 60 LED/m strips are out of stock at 1 m on Adafruit (0.5 m JST version also out).",
+      "images": [
+        "neopixel-strip-30-1m-1.jpg",
+        "neopixel-strip-30-1m-2.jpg"
+      ],
+      "tier": "nice",
+      "goes_with": [
+        "pi-zero-2-wh-kit"
+      ],
+      "checked": "Dec 5"
+    },
+    {
+      "id": "microsd-64gb",
+      "category": "record",
+      "name": "SanDisk Ultra 64GB microSD Card",
+      "price": 21.99,
+      "store": "Amazon",
+      "url": "https://www.amazon.com/dp/B0G8KLQ64L",
+      "note": "SanDisk Ultra 64GB microSD, $21.99, in stock on Amazon Dec 5, for the Pi 5. The Pi Zero kit already includes a card.",
+      "desc": "The memory card the Pi 5 boots from and keeps its software on.",
+      "images": [
+        "microsd-64gb-1.jpg",
+        "microsd-64gb-2.jpg",
+        "microsd-64gb-3.jpg",
+        "microsd-64gb-4.jpg"
       ],
       "checked": "Dec 5",
-      "tier": "nice",
-      "goes_with": []
+      "tier": "top",
+      "goes_with": [
+        "pi5-board"
+      ]
+    },
+    {
+      "id": "wiz-bulbs",
+      "category": "smart",
+      "name": "Philips Smart Color Bulbs (WiZ), 4-pack",
+      "price": 29.99,
+      "store": "Target",
+      "url": "https://www.target.com/p/philips-4pk-smart-60w-a19-color/-/A-94354314",
+      "desc": "Four color-changing Wi-Fi light bulbs: three for his ceiling fan and one for the bathroom light. No hub needed. His computer can turn them on, dim them and change the color.",
+      "images": [
+        "wiz-bulbs-1.jpg",
+        "wiz-bulbs-2.jpg",
+        "wiz-bulbs-3.jpg"
+      ],
+      "checked": "Dec 5",
+      "tier": "want",
+      "note": "Target, $29.99, in stock online Dec 5. Use: 3 bulbs for his ceiling fan, 1 for the bathroom/shower light (mood lighting for working and filming). CHECK BEFORE BUYING: (1) the fan must take E26 (standard) sockets, not E12 candelabra. The bulbs are E26. (2) Target's Philips Q&A says they can be used in enclosed fixtures, but no damp or wet-location rating is listed, and Philips lists a sibling WiZ A19 as indoor-only and not weatherproof. Confirm the shower light fixture is not an enclosed wet-location fixture."
     }
   ],
   "cut": [
@@ -1003,22 +1103,6 @@
       "tier": "want"
     },
     {
-      "id": "wiz-bulbs",
-      "category": "smart",
-      "name": "Philips Smart Color Bulbs (WiZ), 4-pack",
-      "price": 29.99,
-      "store": "Target",
-      "url": "https://www.target.com/p/philips-4pk-smart-60w-a19-color/-/A-94354314",
-      "desc": "Four color-changing Wi-Fi light bulbs for his room (regular lamp/ceiling base). No hub needed. His computer can turn them on, dim them and change the color.",
-      "images": [
-        "wiz-bulbs-1.jpg",
-        "wiz-bulbs-2.jpg",
-        "wiz-bulbs-3.jpg"
-      ],
-      "checked": "Nov 28",
-      "tier": "want"
-    },
-    {
       "id": "jpg-mini-set",
       "category": "fragrance",
       "name": "Jean Paul Gaultier Miniature Set for Him",
@@ -1080,7 +1164,7 @@
       "checked": "Nov 28",
       "tier": "top",
       "goes_with": [
-        "pi5-kit"
+        "pi5-board"
       ]
     },
     {
@@ -1100,7 +1184,7 @@
       "checked": "Nov 28",
       "tier": "top",
       "goes_with": [
-        "pi5-kit"
+        "pi5-board"
       ]
     },
     {
@@ -1118,26 +1202,29 @@
       "goes_with": []
     },
     {
-      "id": "microsd-64gb",
-      "category": "record",
-      "name": "SanDisk Ultra 64GB microSD Card",
-      "price": 21.99,
-      "store": "Amazon",
-      "url": "https://www.amazon.com/dp/B0G8KLQ64L",
-      "note": "Ships from and sold by Amazon.com; in stock Nov 28. The Pi Zero kit does not include a card.",
-      "desc": "The memory card the Pi Zero 2 W boots from and keeps its software on. The kit comes without one.",
+      "id": "pi5-kit",
+      "category": "computer",
+      "name": "Raspberry Pi 5 Starter Kit (4GB)",
+      "price": 179.99,
+      "store": "Vilros",
+      "url": "https://vilros.com/products/raspberry-pi-5-4gb-basic-starter-kit",
+      "desc": "A Raspberry Pi 5 (4GB) with a 27W power supply, a 32GB SD card with the operating system already installed, and an actively cooled aluminum case. A small Linux computer for projects and learning.",
       "images": [
-        "microsd-64gb-1.jpg",
-        "microsd-64gb-2.jpg",
-        "microsd-64gb-3.jpg",
-        "microsd-64gb-4.jpg"
+        "pi5-kit-1.jpg",
+        "pi5-kit-2.jpg",
+        "pi5-kit-3.jpg",
+        "pi5-kit-4.jpg"
       ],
-      "checked": "Nov 28",
-      "tier": "want",
+      "checked": "Nov 27",
+      "tier": "top",
       "goes_with": [
-        "pi-zero-2-w-kit",
-        "pcm5100-dac"
-      ]
+        "pi-touch-display-10",
+        "usb-mic",
+        "piezo-buzzer",
+        "respeaker-xvf3800",
+        "edifier-r1280t"
+      ],
+      "note": "Replaced Rev 4 (12/05): he does not know Vilros. Vilros is a listed Raspberry Pi reseller. Sold out as a swap target: Adafruit and PiShop show the Pi 5 4GB out of stock Dec 5."
     },
     {
       "id": "pi-zero-2-w-kit",
@@ -1146,7 +1233,7 @@
       "price": 38.99,
       "store": "Vilros",
       "url": "https://vilros.com/products/vilros-raspberry-pi-zero-2-w-basic-starter-kit?variant=39984855580766",
-      "note": "Kit with a case; the bare board is sold out at Adafruit, PiShop and Vilros.",
+      "note": "Replaced Rev 4 (12/05) by the CanaKit Pi Zero 2 W kit. Vilros is a listed Raspberry Pi reseller, but he prefers a known brand.",
       "desc": "A tiny, low-power computer with Wi-Fi, bundled with a case, that will be the Wi-Fi streamer for the record setup speakers.",
       "images": [
         "pi-zero-2-w-kit-1.jpg",
@@ -1161,7 +1248,24 @@
         "microsd-64gb",
         "edifier-r1280t"
       ]
+    },
+    {
+      "id": "neopixel-ring-16",
+      "category": "computer",
+      "name": "NeoPixel Ring, 16 x WS2812 5050 RGB LED",
+      "price": 9.95,
+      "store": "Adafruit",
+      "url": "https://www.adafruit.com/product/1463",
+      "desc": "A ring of 16 color LEDs you control one at a time, for MEEDIE's per-mic lights shining through its frosted top.",
+      "note": "In stock Dec 5. Adafruit says the LEDs may be WS2812B or SK6812, which work the same. Cut Rev 4 (12/05): about 44 mm across, too small for MEEDIE (~127 x 127 mm).",
+      "images": [
+        "neopixel-ring-16-1.jpg",
+        "neopixel-ring-16-2.jpg"
+      ],
+      "checked": "Dec 5",
+      "tier": "nice",
+      "goes_with": []
     }
   ],
-  "cut_note": "Cut 2026-12-04 to fit Dad's $2,000 budget; hidden from the site, kept here."
+  "cut_note": "Cut 2026-12-04 to fit Dad's $2,000 budget; hidden from the site, kept here. Rev 4 (12/05) swapped Pi sourcing, ReSpeaker source, LEDs and brought the smart bulbs back."
 }
