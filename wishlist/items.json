@@ -248,26 +248,6 @@
       ]
     },
     {
-      "id": "usb-mic",
-      "category": "computer",
-      "name": "Mini USB Microphone",
-      "price": 5.95,
-      "store": "Adafruit",
-      "url": "https://www.adafruit.com/product/3367",
-      "desc": "A tiny plug-and-play USB microphone, no drivers needed. It lets the Raspberry Pi hear voice commands for his room dashboard.",
-      "images": [
-        "usb-mic-1.jpg",
-        "usb-mic-2.jpg",
-        "usb-mic-3.jpg",
-        "usb-mic-4.jpg"
-      ],
-      "checked": "Nov 28",
-      "tier": "top",
-      "goes_with": [
-        "pi5-kit"
-      ]
-    },
-    {
       "id": "at-lp120xusb",
       "category": "record",
       "name": "Audio-Technica AT-LP120XUSB Turntable",
@@ -380,20 +360,6 @@
       ]
     },
     {
-      "id": "pla-filament",
-      "category": "printing",
-      "name": "PLA Filament, 1 kg spool x2 (for the Bambu A1 mini)",
-      "price": 36.0,
-      "store": "Bambu Lab",
-      "url": "https://us.store.bambulab.com/collections/pla-filament",
-      "note": "PRICE UNVERIFIED: estimate of about $18 per spool; the store page could not be read. Check before buying.",
-      "desc": "Two spools of PLA for printing enclosures and parts on his 3D printer.",
-      "images": [],
-      "checked": "Dec 4 (unverified)",
-      "tier": "nice",
-      "goes_with": []
-    },
-    {
       "id": "pi-camera-module-3",
       "category": "cameras",
       "name": "Raspberry Pi Camera Module 3 ×2",
@@ -435,6 +401,93 @@
       "goes_with": [
         "pi-camera-module-3"
       ]
+    },
+    {
+      "id": "dji-mic-receiver",
+      "category": "content",
+      "name": "DJI Mic Mobile Receiver (USB-C), works with Mic 2",
+      "price": 15.0,
+      "store": "Amazon",
+      "url": "https://www.amazon.com/dp/B0FQJKRR6H",
+      "note": "Works with DJI Mic 2, Mic Mini and Mic 3 transmitters (NOT the original DJI Mic). This is the USB-C version, for a USB-C phone. If his phone is Lightning (iPhone 14 or older): DJI sells an official 'DJI Mic Series Mobile Receiver Adapter (USB-C to Lightning)' (about $19 on DJI's Austria store, not sold in the US store), which fits only this receiver. Availability: DJI's US store does not list the receiver (sold out/not sold in the US); the $15 Amazon listing is a third-party seller, last checked Nov 27 and could not be re-checked on Dec 5. Confirm before buying.",
+      "desc": "A small USB-C receiver that plugs into his iPhone and picks up his DJI Mic 2 wireless microphone, so he can record clear audio for videos.",
+      "images": [
+        "dji-mic-receiver-1.jpg",
+        "dji-mic-receiver-2.jpg",
+        "dji-mic-receiver-3.jpg"
+      ],
+      "checked": "Nov 27 (Amazon third-party); Dec 5 compat check",
+      "tier": "want"
+    },
+    {
+      "id": "respeaker-xvf3800",
+      "category": "computer",
+      "name": "reSpeaker XMOS XVF3800 4-Mic Array (USB)",
+      "price": 54.9,
+      "store": "Seeed Studio",
+      "url": "https://www.seeedstudio.com/ReSpeaker-XVF3800-USB-Mic-Array-p-6488.html",
+      "desc": "A USB microphone made of four mics that cancels echo and can tell which direction a voice is coming from. It replaces the tiny mic for his room dashboard, and solves the same problem MEEDIE does: hearing him clearly over music.",
+      "note": "Seeed page SKU 101991441 (USB firmware, bare board, no case). Page shows $54.90 but does not show a stock count; shipping and duties are extra.",
+      "images": [
+        "respeaker-xvf3800-1.jpg",
+        "respeaker-xvf3800-2.jpg",
+        "respeaker-xvf3800-3.jpg"
+      ],
+      "checked": "Dec 5",
+      "tier": "top",
+      "goes_with": [
+        "pi5-kit"
+      ]
+    },
+    {
+      "id": "bambu-pla-jade-white",
+      "category": "printing",
+      "name": "Bambu Lab PLA Basic, Jade White, 1 kg spool (for the Bambu A1 mini)",
+      "price": 17.99,
+      "store": "Bambu Lab",
+      "url": "https://us.store.bambulab.com/products/pla-basic-filament?id=41078274687112",
+      "desc": "White PLA for MEEDIE's top shell so its LEDs can glow through it. Bambu has no translucent white, so this is plain white: print the lid with thin walls and it still diffuses light.",
+      "note": "In stock Dec 5, with spool (the refill is $14.99). Bambu's frosted option, PLA Translucent, only comes in colors (Ice Blue, Light Jade, etc.), and PETG Translucent only in Clear.",
+      "images": [
+        "bambu-pla-jade-white-1.jpg"
+      ],
+      "checked": "Dec 5",
+      "tier": "nice",
+      "goes_with": []
+    },
+    {
+      "id": "bambu-tpu-95a-hf-blue",
+      "category": "printing",
+      "name": "Bambu Lab TPU 95A HF, Blue (51600), 1 kg spool",
+      "price": 25.19,
+      "store": "Bambu Lab",
+      "url": "https://us.store.bambulab.com/products/tpu-95a-hf?id=41469410607240",
+      "desc": "Flexible, rubbery 95A TPU for printing MEEDIE's suction cup. It prints on the Bambu A1 mini, fed directly from the spool holder, not through an AMS.",
+      "note": "In stock Dec 5, sale price $25.19 (listed $41.99). NOT baby blue: Bambu only makes TPU 95A HF in Blue, Red, Yellow, Neon Green, White, Gray and Black, so Blue is the closest. No verified in-stock light-blue 95A TPU was found.",
+      "images": [
+        "bambu-tpu-95a-hf-blue-1.jpg",
+        "bambu-tpu-95a-hf-blue-2.jpg"
+      ],
+      "checked": "Dec 5",
+      "tier": "nice",
+      "goes_with": []
+    },
+    {
+      "id": "neopixel-ring-16",
+      "category": "computer",
+      "name": "NeoPixel Ring, 16 x WS2812 5050 RGB LED",
+      "price": 9.95,
+      "store": "Adafruit",
+      "url": "https://www.adafruit.com/product/1463",
+      "desc": "A ring of 16 color LEDs you control one at a time, for MEEDIE's per-mic lights shining through its frosted top.",
+      "note": "In stock Dec 5. Adafruit says the LEDs may be WS2812B or SK6812, which work the same.",
+      "images": [
+        "neopixel-ring-16-1.jpg",
+        "neopixel-ring-16-2.jpg"
+      ],
+      "checked": "Dec 5",
+      "tier": "nice",
+      "goes_with": []
     }
   ],
   "cut": [
@@ -560,23 +613,6 @@
       "images": [
         "sandisk-ultra-dual-luxe-1tb-1.jpg"
       ],
-      "tier": "want"
-    },
-    {
-      "id": "dji-mic-receiver",
-      "category": "content",
-      "name": "DJI Mic Mobile Receiver (USB-C), works with Mic 2",
-      "price": 15.0,
-      "store": "Amazon",
-      "url": "https://www.amazon.com/dp/B0FQJKRR6H",
-      "note": "DJI's page lists it as compatible with DJI Mic 2 transmitters. In stock at Amazon on Nov 27 (sold by a third-party seller); sold out at the DJI Store.",
-      "desc": "A small USB-C receiver that plugs into his iPhone and picks up his DJI Mic 2 wireless microphone, so he can record clear audio for videos.",
-      "images": [
-        "dji-mic-receiver-1.jpg",
-        "dji-mic-receiver-2.jpg",
-        "dji-mic-receiver-3.jpg"
-      ],
-      "checked": "Nov 27",
       "tier": "want"
     },
     {
@@ -1089,6 +1125,40 @@
       "goes_with": [
         "pi5-kit"
       ]
+    },
+    {
+      "id": "usb-mic",
+      "category": "computer",
+      "name": "Mini USB Microphone",
+      "price": 5.95,
+      "store": "Adafruit",
+      "url": "https://www.adafruit.com/product/3367",
+      "desc": "A tiny plug-and-play USB microphone, no drivers needed. It lets the Raspberry Pi hear voice commands for his room dashboard.",
+      "images": [
+        "usb-mic-1.jpg",
+        "usb-mic-2.jpg",
+        "usb-mic-3.jpg",
+        "usb-mic-4.jpg"
+      ],
+      "checked": "Nov 28",
+      "tier": "top",
+      "goes_with": [
+        "pi5-kit"
+      ]
+    },
+    {
+      "id": "pla-filament",
+      "category": "printing",
+      "name": "PLA Filament, 1 kg spool x2 (for the Bambu A1 mini)",
+      "price": 36.0,
+      "store": "Bambu Lab",
+      "url": "https://us.store.bambulab.com/collections/pla-filament",
+      "note": "PRICE UNVERIFIED: estimate of about $18 per spool; the store page could not be read. Check before buying.",
+      "desc": "Two spools of PLA for printing enclosures and parts on his 3D printer.",
+      "images": [],
+      "checked": "Dec 4 (unverified)",
+      "tier": "nice",
+      "goes_with": []
     }
   ],
   "cut_note": "Cut 2026-12-04 to fit Dad's $2,000 budget; hidden from the site, kept here."
