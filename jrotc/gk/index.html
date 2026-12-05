@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b0d10">
+<title>JROTC General Knowledge Book</title>
+<link rel="icon" href="../../favicon.svg">
+<style>
+:root{--bg:#0b0d10;--card:#151a20;--page:#1a2028;--line:#2a3340;--tx:#e8edf2;--mut:#8b97a5;--acc:#e8c547;--ok:#3ecf8e;--bad:#ff6b6b}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh;min-height:100dvh}
+main{max-width:760px;margin:0 auto;padding:max(14px,env(safe-area-inset-top)) 16px max(28px,env(safe-area-inset-bottom))}
+header{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+h1{font-size:19px;margin:6px 0}
+.mut{color:var(--mut);font-size:14px}
+.bar{height:8px;border-radius:5px;background:#0f1318;border:1px solid var(--line);overflow:hidden;margin:8px 0 14px}
+.bar>i{display:block;height:100%;background:var(--acc);width:0;transition:width .3s}
+.hide{display:none!important}
+.book{perspective:1400px}
+.spread{display:grid;grid-template-columns:1fr;background:var(--page);border:1px solid var(--line);border-radius:14px;overflow:hidden;min-height:340px;transform-origin:left center}
+.spread.turn-f{animation:tf .38s ease}.spread.turn-b{animation:tb .38s ease}
+@keyframes tf{from{transform:rotateY(-24deg);opacity:.25}to{transform:none;opacity:1}}
+@keyframes tb{from{transform:rotateY(24deg);opacity:.25}to{transform:none;opacity:1}}
+.pg{padding:20px 18px;display:flex;flex-direction:column}
+.pg+.pg{border-top:2px dashed var(--line)}
+.lab{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin-bottom:8px}
+.sec{color:var(--acc)}
+.qt{font-size:21px;font-weight:650}
+.at{font-size:20px;color:var(--ok);font-weight:600;white-space:pre-wrap}
+.note{font-size:13px;color:var(--mut);margin-top:auto;padding-top:12px}
+@media(min-width:640px){.spread{grid-template-columns:1fr 1fr;min-height:360px}.pg+.pg{border-top:0;border-left:2px dashed var(--line)}}
+.nav{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;margin:14px 0}
+.nav .c{text-align:center;font-weight:700}
+button{font:inherit;color:var(--tx)}
+.btn{min-height:54px;padding:12px 16px;border-radius:12px;border:1px solid var(--line);background:#1b222b;cursor:pointer;width:100%}
+.btn:active{background:#222b36}
+.btn.primary{background:var(--acc);color:#111;border-color:var(--acc);font-weight:700}
+.btn.ok{background:#12301f;border-color:var(--ok)}.btn.bad{background:#34171a;border-color:var(--bad)}
+.btn[disabled]{opacity:.35}
+input[type=text],textarea{width:100%;min-height:54px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:#0f1318;color:var(--tx);font:inherit}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
+.fb{padding:12px;border-radius:10px;margin:10px 0}
+.fb.ok{background:#12301f;color:var(--ok)}.fb.bad{background:#34171a;color:#ffc2c2}
+.exp{color:var(--tx);margin-top:6px;white-space:pre-wrap}
+.big{font-size:34px;font-weight:800;color:var(--ok);margin:6px 0;letter-spacing:.04em}
+.link{background:none;border:0;color:var(--mut);text-decoration:underline;cursor:pointer;min-height:44px}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.q2{font-size:21px;font-weight:650;margin:6px 0 12px}
+</style>
+</head>
+<body>
+<main>
+<header><h1>JROTC General Knowledge</h1><span class="mut" id="phase"></span></header>
+<div class="bar"><i id="bar"></i></div>
+
+<section id="vBook" class="hide">
+  <div class="mut" id="bookMsg" style="margin-bottom:8px"></div>
+  <div class="book"><div class="spread" id="spread">
+    <div class="pg"><div class="lab"><span id="sec" class="sec"></span> &middot; question</div><div class="qt" id="qt"></div><div class="note" id="note"></div></div>
+    <div class="pg"><div class="lab">answer</div><div class="at" id="at"></div></div>
+  </div></div>
+  <div class="nav"><button class="btn" id="prev">&larr; Prev</button><div class="c" id="pgno"></div><button class="btn" id="next">Next &rarr;</button></div>
+  <button class="btn primary hide" id="startQuiz"></button>
+</section>
+
+<section id="vQuiz" class="hide">
+  <div class="panel">
+    <div class="mut" id="qmeta"></div>
+    <div class="q2" id="qq"></div>
+    <form id="form" autocomplete="off">
+      <input type="text" id="ans" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Type your answer">
+      <button class="btn primary" style="margin-top:10px" id="check">Check</button>
+    </form>
+    <div id="fbBox" class="hide">
+      <div class="fb" id="fb"></div>
+      <div class="mut">Expected answer</div><div class="exp" id="exp"></div>
+      <div class="row" style="margin-top:12px">
+        <button class="btn ok hide" id="override">I was right</button>
+        <button class="btn primary" id="cont">Next</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="vDone" class="hide">
+  <div class="panel" style="text-align:center">
+    <div class="big">COMPLETED</div>
+    <p id="doneMsg"></p>
+    <button class="btn" id="restart">Start over</button>
+  </div>
+</section>
+</main>
+<script src="cards.js"></script>
+<script src="logic.js"></script>
+<script>
+(function(){
+var C=window.GK_CARDS,G=window.GK,N=C.length,KEY="jrotc:gk:v1";
+var $=function(i){return document.getElementById(i)};
+function lsGet(){try{return localStorage.getItem(KEY)}catch(e){return null}}
+function lsSet(v){try{localStorage.setItem(KEY,v)}catch(e){}}
+var S;try{S=JSON.parse(lsGet())}catch(e){S=null}
+if(!S||S.n!==N||!S.phase)S=G.newState(N);
+var last=null,graded=null;
+function save(){lsSet(JSON.stringify(S))}
+function show(v){["vBook","vQuiz","vDone"].forEach(function(x){$(x).classList.toggle("hide",x!==v)})}
+function setBar(p){$("bar").style.width=(100*p)+"%"}
+function page(card,dir){
+  $("sec").textContent=card.section;$("qt").textContent=card.q;$("at").textContent=card.a;$("note").textContent=card.note||"";
+  var sp=$("spread");sp.classList.remove("turn-f","turn-b");void sp.offsetWidth;if(dir)sp.classList.add(dir>0?"turn-f":"turn-b");
+}
+function render(dir){
+  if(S.phase==="read"){
+    show("vBook");$("phase").textContent="Reading";
+    page(C[S.pos],dir);$("pgno").textContent="Page "+(S.pos+1)+" / "+N;
+    $("bookMsg").textContent="Seen "+S.seen.length+" / "+N+". Read every page, then the quiz unlocks.";
+    setBar(S.seen.length/N);$("prev").disabled=S.pos===0;$("next").disabled=S.pos===N-1;
+    var all=G.seenAll(S);$("startQuiz").classList.toggle("hide",!all);$("startQuiz").textContent="100% read. Start the quiz";
+  }else if(S.phase==="review"){
+    show("vBook");$("phase").textContent="Review round "+S.round;
+    var id=S.reviewIds[S.pos];page(C[id],dir);$("pgno").textContent="Page "+(S.pos+1)+" / "+S.reviewIds.length;
+    $("bookMsg").textContent="You missed "+S.reviewIds.length+". Read back through just these ("+S.reviewSeen.length+" / "+S.reviewIds.length+" seen), then you get quizzed on them again.";
+    setBar(S.done.length/N);$("prev").disabled=S.pos===0;$("next").disabled=S.pos===S.reviewIds.length-1;
+    $("startQuiz").classList.toggle("hide",!G.reviewComplete(S));$("startQuiz").textContent="Quiz me on these "+S.reviewIds.length;
+  }else if(S.phase==="quiz"){
+    show("vQuiz");$("phase").textContent=S.round?"Re-quiz "+S.round:"Quiz";
+    var c=C[S.queue[0]];$("qq").textContent=c.q;
+    $("qmeta").textContent=c.section+" · "+S.queue.length+" left this round · "+S.done.length+" / "+N+" correct";
+    setBar(S.done.length/N);graded=null;$("fbBox").classList.add("hide");$("form").classList.remove("hide");$("ans").value="";$("ans").focus();
+  }else{
+    show("vDone");$("phase").textContent="Done";setBar(1);
+    $("doneMsg").textContent="All "+N+" cards answered correctly"+(S.round?" after "+S.round+" review round"+(S.round>1?"s":""):" on the first pass")+".";
+  }
+  save();
+}
+function turn(d){
+  if(S.phase==="read"){G.readGo(S,S.pos+d)}else if(S.phase==="review"){G.reviewGo(S,S.pos+d)}else return;
+  render(d);
+}
+$("next").onclick=function(){turn(1)};$("prev").onclick=function(){turn(-1)};
+document.addEventListener("keydown",function(e){if(e.target.tagName==="INPUT")return;if(e.key==="ArrowRight")turn(1);if(e.key==="ArrowLeft")turn(-1)});
+var tx=null,ty=null;
+$("spread").addEventListener("touchstart",function(e){tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+$("spread").addEventListener("touchend",function(e){if(tx===null)return;var dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;tx=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5)turn(dx<0?1:-1)},{passive:true});
+$("startQuiz").onclick=function(){G.startQuiz(S);render()};
+$("form").onsubmit=function(e){
+  e.preventDefault();var id=S.queue[0],c=C[id],r=G.grade($("ans").value,c);graded=r.ok;
+  $("form").classList.add("hide");$("fbBox").classList.remove("hide");
+  $("fb").className="fb "+(r.ok?"ok":"bad");$("fb").textContent=r.ok?"Correct.":"Not quite.";
+  $("exp").textContent=c.a;$("override").classList.toggle("hide",r.ok);$("cont").focus();
+};
+$("override").onclick=function(){graded=true;$("fb").className="fb ok";$("fb").textContent="Marked right.";$("override").classList.add("hide")};
+$("cont").onclick=function(){G.answer(S,!!graded);render()};
+$("restart").onclick=function(){if(confirm("Reset all progress?")){S=G.newState(N);render()}};
+render();
+})();
+</script>
+</body>
+</html>
