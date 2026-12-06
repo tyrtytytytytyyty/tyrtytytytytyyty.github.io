@@ -53,8 +53,6 @@ label{display:block;margin:16px 0 8px;color:var(--mut);font-size:16px}
     <label for="nm" style="margin-top:0">What's your name?</label>
     <input type="text" id="nm" maxlength="20" placeholder="Your name" autocapitalize="words" autocorrect="off">
     <div class="hide" id="nmErr" style="color:var(--bad);margin-top:8px;font-size:16px">Enter your name to start.</div>
-    <label for="sec">Section</label>
-    <select id="sec"></select>
     <button class="btn primary" style="margin-top:20px" id="start">Start</button>
   </form>
 </section>
@@ -99,14 +97,11 @@ function clean(s){return String(s).replace(/[\u0000-\u001f\u007f<>]/g,"").replac
 
 function nameScreen(){
   show("vName");$("nm").value=name||clean(lsGet(K)||"");
-  var s=$("sec");if(!s.options.length){var o=el("option",null,"All sections");o.value="all";s.appendChild(o);
-    var seen={};POOL.forEach(function(c){if(seen[c.section])return;seen[c.section]=1;
-      var n=POOL.filter(function(x){return x.section===c.section}).length;var op=el("option",null,c.section+" ("+n+")");op.value=c.section;s.appendChild(op)})}
-  s.value=section;$("nm").focus();$("nm").select();
+  $("nm").focus();$("nm").select();
 }
 $("form").onsubmit=function(e){e.preventDefault();var n=clean($("nm").value);
   if(!n){$("nmErr").classList.remove("hide");return}
-  name=n;lsSet(K,name);section=$("sec").value;run=Q.startRun(CARDS,section);ask()};
+  name=n;lsSet(K,name);run=Q.startRun(CARDS,"all");ask()};
 
 function ask(){
   cur=run.qs[run.i];cur.ch=Q.buildChoices(cur,POOL);answered=false;show("vQ");
