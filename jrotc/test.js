@@ -59,3 +59,13 @@ assert(g("mission of JROTC", "to motivate young people to become better citizens
 assert(!g("definition of leadership", "the ability to command subordinates in order to accomplish a mission"));
 assert(!G.gradeLocal("", C[0]).ok);
 console.log("tests passed; cards:", C.length, "part1:", P1.length, "part2:", P2.length);
+// 2026-12-06 his JPA case: "JROTC" shorthand counts inside a longer answer, but not for "what does JROTC stand for"
+(function () {
+  var A = require("assert"), G = require("./grade.js"), fs = require("fs");
+  var src = fs.readFileSync(__dirname + "/cards.js", "utf8"), C = JSON.parse(src.slice(src.indexOf("["), src.lastIndexOf("]") + 1));
+  function c(id) { return C.find(function (x) { return x.id === id; }); }
+  A.ok(G.gradeLocal("JROTC Program for Accreditation", c(20)).ok);
+  A.ok(!G.gradeLocal("JROTC Program for Achievement", c(20)).ok);
+  A.ok(!G.gradeLocal("JROTC", c(19)).ok);
+  console.log("jrotc shorthand tests passed");
+})();

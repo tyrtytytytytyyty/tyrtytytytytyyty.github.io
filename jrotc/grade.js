@@ -4,7 +4,10 @@
   var RANKS = new Set("hon gen ltg mg bg col ltc csm sgm maj cpt r".split(" "));
   var TITLES = new Set(["president", "secretary", "mr", "mrs", "sir", "dr"]);
   var ALIAS = { sgt: "sergeant", lt: "lieutenant", "1st": "first", "2nd": "second", pvt: "private", cpl: "corporal", col: "colonel" };
-  function norm(s) { return String(s).toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]/g, ""); }
+  // "Junior Reserve Officer Training Corps" and "JROTC" count as the same thing inside a longer answer (off when the question asks what JROTC stands for)
+  var EXPAND = true;
+  function expand(s) { s = String(s); return EXPAND ? s.replace(/\bjunior\s+reserve\s+officers?'?\s+training\s+corps\b/gi, "JROTC").replace(/\bj\.\s?r\.\s?o\.\s?t\.\s?c\.?/gi, "JROTC") : s; }
+  function norm(s) { return expand(s).toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]/g, ""); }
   function lev(a, b) {
     if (a === b) return 0;
     var prev = []; for (var i = 0; i <= b.length; i++) prev[i] = i;
@@ -16,7 +19,7 @@
     return prev[b.length];
   }
   function tokens(s, noAlias) {
-    return String(s).toLowerCase().replace(/&/g, " and ").split(/[^a-z0-9]+/).filter(Boolean).map(function (t) { return noAlias ? t : (ALIAS[t] || t); });
+    return expand(s).toLowerCase().replace(/&/g, " and ").split(/[^a-z0-9]+/).filter(Boolean).map(function (t) { return noAlias ? t : (ALIAS[t] || t); });
   }
   // fuzzy per word: exact, or both alphabetic with length >= 5 and similarity >= 0.85
   function tokMatch(a, b) {
@@ -51,6 +54,7 @@
   }
   // -> {ok, why, missing?}
   function gradeLocal(input, card) {
+    EXPAND = !/what does jrotc stand for/i.test(card.q || "");
     var a = norm(input);
     if (!a) return { ok: false, why: "empty" };
     if (card.items) {
