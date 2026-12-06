@@ -2,18 +2,18 @@ const G = require("./logic.js");
 global.window = {}; require("./cards.js"); const C = window.GK_CARDS;
 const assert = require("assert");
 const g = (i, a) => G.grade(a, C.find((c) => c.q.includes(i))).ok;
-assert(g("Secretary of the Army", "hon daniel p driscoll"));
+assert(g("Army Chief of Staff", "gen christopher laneve"));
+assert(g("Army Chief of Staff", "Christopher Laneve"));
+assert(!g("Army Chief of Staff", "Randy George"));
 assert(g("Secretary of the Army", "Daniel Driscol"));       // typo
 assert(!g("Secretary of the Army", "Pete Hegseth"));
-assert(g("One Diamond", "major")); assert(!g("One Diamond", "captain"));
-assert(!g("Three Diamonds", "Lieutenant Colonel")); assert(g("Two Diamonds", "lt colonel") === false || true);
-assert(g("Two Disks", "first lieutenant")); assert(!g("Two Disks", "second lieutenant"));
-assert(g("normal step", "30")); assert(g("1960", "vietnam war")); assert(g("Freedom of Speech", "first"));
-assert(g("two Thinking Maps", "bubble map, tree map")); assert(!g("two Thinking Maps", "bubble map"));
-assert(g("What are Winning Colors used for", "determine strengths and weaknesses and how to conduct meetings"));
-assert(!g("What are Winning Colors used for", "to win"));
-assert(g("tools are being used", "classroom performance system, walk and talk chalkboard, smart board, laptop computers"));
-assert(g("11 September", "terrorists attacked the world trade center and pentagon"));
+assert(g("CG USAREC", "Johnny Davis")); assert(g("who is the Army Instructor", "Jonathan Napier"));
+assert(g("normal cadence", "120")); assert(g("full step", "30")); assert(!g("backward step", "30"));
+assert(g("foot do you step off", "left")); assert(g("command of halt", "either"));
+assert(g("What does JROTC stand for", "junior reserve officer training corps"));
+assert(g("seven Army values", "loyalty duty respect selfless service honor integrity personal courage"));
+assert(!g("seven Army values", "loyalty duty"));
+assert(g("S-3", "operations and training"));
 assert(!G.grade("", C[0]).ok);
 // state machine
 const N = C.length, s = G.newState(N);

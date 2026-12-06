@@ -15,7 +15,8 @@
   function tokens(s) {
     return String(s).toLowerCase().replace(/&/g, " and ").split(/[^a-z0-9]+/).filter(Boolean);
   }
-  function sig(s) { const t = tokens(s).filter((w) => !STOP.has(w) && w.length > 1 && w !== "hon"); return t.length ? t : tokens(s); }
+  const RANKS = new Set("hon gen ltg mg bg col ltc csm".split(" "));
+  function sig(s) { const t = tokens(s).filter((w) => !STOP.has(w) && w.length > 1 && !RANKS.has(w)); return t.length ? t : tokens(s); }
   function tokHit(t, pool) {
     return pool.some((p) => p === t || (t.length >= 5 && p.length >= 5 && lev(p, t) <= 1) || (t.length >= 9 && lev(p, t) <= 2));
   }
