@@ -4,7 +4,7 @@
   // matched as substrings of the squashed name (letters only, repeats collapsed)
   var STRONG = ["niger", "niga", "nigra", "fagot", "faget", "fuck", "fuk", "shit", "bitch", "cunt", "whore", "slut", "retard", "tranny", "wetback", "hitler", "bastard", "asshole", "dumbass", "jackass", "motherfuck", "pussy", "chink", "spick", "kike", "coon", "gook", "beaner", "raghead", "towelhead", "sandnig", "dikhead", "dickhead", "cocksuck", "blowjob", "handjob", "jerkoff", "jizz", "cumshot", "rapist", "pedo", "molest"];
   // matched only as whole words (avoid false hits inside real names)
-  var WORD = ["ass", "dick", "cock", "cum", "tit", "tits", "fag", "fags", "spic", "paki", "homo", "dyke", "rape", "penis", "vagina", "anus", "piss", "porn", "sex", "negro", "twat", "kys", "hoe", "thot", "nazi", "coon", "gay", "lesbo", "dildo", "boob", "boobs", "butt", "shut", "wank", "tard"];
+  var WORD = ["ass", "dick", "cock", "cum", "tit", "tits", "fag", "fags", "spic", "paki", "homo", "dyke", "rape", "penis", "vagina", "anus", "piss", "porn", "sex", "negro", "twat", "kys", "hoe", "thot", "nazi", "coon", "lesbo", "dildo", "boob", "boobs", "wank"];
   // real words that contain a strong stem
   var SAFE = ["nigeria", "nigerian", "niger", "snigar", "cocksure", "cumberland", "cucumber", "scunthorpe", "peacock", "hancock", "babcock", "woodcock", "raccoon", "cocoon", "tycoon", "cooncat"];
   var LEET = { "0": "o", "3": "e", "4": "a", "5": "s", "7": "t", "8": "b", "9": "g", "@": "a", "$": "s", "!": "i", "|": "i", "+": "t", "€": "e", "£": "l", "(": "c", "<": "c" };
@@ -27,7 +27,7 @@
       var cc = c.replace(/ /g, "");
       for (var j = 0; j < STRONGC.length; j++) if (c.indexOf(STRONGC[j]) >= 0 || (cc.indexOf(STRONGC[j]) >= 0 && STRONGC[j].length > 4)) return true;
       var toks = t.split(/[^a-z]+/).filter(Boolean);
-      for (var k = 0; k < toks.length; k++) { var w = toks[k], wc = collapse(w); for (var m = 0; m < WORDC.length; m++) if (wc === WORDC[m] || w === WORD[m]) return true; }
+      for (var k = 0; k < toks.length; k++) { var w = toks[k], wc = collapse(w); for (var m = 0; m < WORDC.length; m++) if (w === WORD[m] || (w !== wc && wc === WORDC[m])) return true; }
       // spaced-out letters ("n i g g e r"): join runs of single letters and test again
       var runs = t.match(/(?:^|[^a-z])((?:[a-z][^a-z]+){2,}[a-z])(?=$|[^a-z])/g);
       if (runs) for (var r = 0; r < runs.length; r++) { var q = collapse(runs[r].replace(/[^a-z]/g, "")); for (var s2 = 0; s2 < STRONGC.length; s2++) if (q.indexOf(STRONGC[s2]) >= 0) return true; }
