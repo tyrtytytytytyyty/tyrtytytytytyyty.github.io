@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#e8dfc6">
+<title>JROTC GK Class Board</title>
+<link rel="icon" href="../../favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Source+Serif+4:wght@400;600&family=Stardos+Stencil:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<style>
+main{max-width:1500px}
+.stats{display:flex;gap:clamp(14px,3vw,48px);flex-wrap:wrap;margin:18px 0 6px;font:700 clamp(16px,1.9vw,28px) var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
+.stats b{font:700 clamp(30px,4.2vw,64px) var(--head);color:var(--od2);margin-right:.3em;letter-spacing:.04em}
+.list{margin:10px 0 0;padding:0;list-style:none;counter-reset:r}
+.r{display:grid;grid-template-columns:clamp(40px,5vw,78px) minmax(0,1.3fr) minmax(0,2fr) clamp(86px,9vw,150px) clamp(120px,14vw,230px);align-items:center;gap:clamp(8px,1.6vw,26px);padding:clamp(8px,1.2vw,16px) 0;border-bottom:1px solid var(--rule);animation:rise .3s ease}
+.r .n{font:700 clamp(22px,3.2vw,48px) var(--head);color:var(--brass);text-align:right}
+.r .nm{font:600 clamp(22px,3.1vw,48px)/1.1 var(--serif);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.r .bar{height:clamp(22px,2.6vw,38px);margin:0}
+.r .pc{font:700 clamp(24px,3.4vw,52px) var(--head);text-align:right;color:var(--od2)}
+.r .st{font:700 clamp(13px,1.5vw,22px) var(--mono);text-transform:uppercase;letter-spacing:.06em;text-align:center;border:3px solid var(--od);padding:4px 6px;color:var(--od)}
+.r.done .st{border-style:double;border-width:5px;color:var(--stamp);border-color:var(--stamp);transform:rotate(-3deg)}
+.r.done .nm{color:var(--stamp)}
+.r.idle{opacity:.55}
+.sm{font:400 clamp(12px,1.2vw,18px) var(--mono);color:var(--mut);display:block;margin-top:2px;text-transform:none;letter-spacing:0}
+.empty{font:700 clamp(22px,3vw,44px) var(--head);color:var(--mut);text-align:center;padding:12vh 0;letter-spacing:.06em;text-transform:uppercase}
+.tools{margin-top:34px;display:flex;gap:12px;align-items:center;justify-content:flex-end;flex-wrap:wrap}
+.tools input{width:150px;min-height:44px;font-size:18px}
+.tools .btn{width:auto;min-height:44px;margin:0;padding:6px 16px;font:700 15px var(--mono)}
+.tools .msg{font:400 14px var(--mono);color:var(--mut)}
+@media(max-width:700px){.r{grid-template-columns:34px minmax(0,1fr) auto;grid-template-areas:"n nm pc" ". bar st"}.r .n{grid-area:n}.r .nm{grid-area:nm}.r .pc{grid-area:pc}.r .bar{grid-area:bar}.r .st{grid-area:st}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="badge" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3"><circle cx="32" cy="32" r="29"/><circle cx="32" cy="32" r="23" stroke-width="1.5"/><path d="M16 34l16-11 16 11M16 43l16-11 16 11M16 52l16-11 16 11" stroke-linejoin="miter"/><path d="M32 6l2.4 5h-4.8z" fill="currentColor"/></svg></div>
+<div><h1>Class Progress</h1><div class="sub">General Knowledge // <span id="rid">round</span> // <span id="live">connecting</span></div></div></header>
+<div class="stats"><span><b id="sTot">0</b>Cadets</span><span><b id="sDone">0</b>Mastered</span><span><b id="sAvg">0%</b>Avg</span></div>
+<ol class="list" id="list"></ol>
+<div class="empty hide" id="empty">No cadets reporting yet</div>
+<div class="tools"><span class="msg" id="msg"></span><input type="password" inputmode="numeric" id="pin" placeholder="PIN" autocomplete="off" aria-label="Reset PIN"><button class="btn ghost" id="reset">New round (reset)</button></div>
+</main>
+<script>
+(function(){
+var API="https://jrotc-class-board.thecoolwolfguy09.workers.dev";
+var $=function(i){return document.getElementById(i)};
+var offset=0,fails=0;
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function ago(s){return s<10?"just now":s<60?s+"s ago":s<3600?Math.floor(s/60)+"m ago":Math.floor(s/3600)+"h ago"}
+function render(d){
+  offset=d.now-Date.now();
+  $("rid").textContent="round "+String(d.round).replace(/^r/,"").toUpperCase();
+  $("sTot").textContent=d.total;$("sDone").textContent=d.complete;
+  var avg=d.total?Math.round(d.people.reduce(function(a,p){return a+p.pct},0)/d.total):0;$("sAvg").textContent=avg+"%";
+  $("empty").classList.toggle("hide",d.total>0);
+  var ul=$("list"),old=ul;ul=el("ol","list");ul.id="list";
+  d.people.forEach(function(p,i){
+    var age=Math.max(0,Math.round((Date.now()+offset-p.t)/1000));
+    var li=el("li","r"+(p.done?" done":"")+(!p.done&&age>300?" idle":""));li.style.animation="none";
+    li.appendChild(el("span","n",String(i+1)));
+    li.appendChild(el("span","nm",p.name));
+    var bar=el("div","bar"),fill=el("i");fill.style.width=p.pct+"%";fill.style.transition="none";bar.appendChild(fill);li.appendChild(bar);
+    li.appendChild(el("span","pc",p.pct+"%"));
+    var st=el("span","st",p.done?"Mastered":p.part===2?"Part 2":"Part 1");
+    st.appendChild(el("span","sm",(p.p1+p.p2)+"/"+(p.p1t+p.p2t)+" - "+ago(age)));li.appendChild(st);
+    ul.appendChild(li);
+  });
+  old.parentNode.replaceChild(ul,old);
+}
+function tick(){
+  var ctl=new AbortController(),t=setTimeout(function(){ctl.abort()},5000);
+  fetch(API+"/board",{cache:"no-store",signal:ctl.signal}).then(function(r){clearTimeout(t);if(!r.ok)throw 0;return r.json()})
+   .then(function(d){fails=0;$("live").textContent="live";render(d)}).catch(function(){clearTimeout(t);fails++;$("live").textContent=fails>1?"offline, retrying":"connecting"});
+}
+$("reset").onclick=function(){
+  var pin=$("pin").value.trim();if(!pin){$("msg").textContent="Enter the PIN first.";$("pin").focus();return}
+  if(!window.confirm("Start a new round? This clears every cadet's progress and restarts their drills."))return;
+  fetch(API+"/reset",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({pin:pin})})
+   .then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j}})})
+   .then(function(x){$("pin").value="";$("msg").textContent=x.ok?"New round started.":(x.j&&x.j.error==="wrong pin"?"Wrong PIN.":"Reset failed: "+((x.j&&x.j.error)||"error"));if(x.ok)tick()})
+   .catch(function(){$("msg").textContent="Reset failed (offline)."});
+};
+tick();setInterval(function(){if(!document.hidden)tick()},4000);
+})();
+</script>
+</body>
+</html>

@@ -4,77 +4,29 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#0d100a">
+<meta name="theme-color" content="#e8dfc6">
 <title>JROTC General Knowledge</title>
 <link rel="icon" href="../favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#0d100a;--bg2:#141810;--card:#171c12;--line:#2e3624;--tx:#ecefe4;--mut:#98a28a;--olive:#6b7a2f;--olive2:#8a9a3c;--gold:#d9b44a;--ok:#5fd08a;--bad:#ff6b6b;--head:Oswald,"Arial Narrow",Impact,system-ui,sans-serif;--body:Inter,system-ui,-apple-system,Segoe UI,sans-serif}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{overflow-x:hidden}
-body{margin:0;color:var(--tx);font:20px/1.5 var(--body);min-height:100vh;min-height:100dvh;background:radial-gradient(1200px 600px at 50% -200px,#222a16 0,transparent 70%),var(--bg)}
-main{max-width:900px;margin:0 auto;padding:max(28px,env(safe-area-inset-top)) 22px max(48px,env(safe-area-inset-bottom))}
-header{display:flex;align-items:center;gap:16px;margin-bottom:6px}
-.badge{width:54px;height:54px;flex:none;border-radius:12px;background:linear-gradient(160deg,var(--olive2),var(--olive));border:2px solid var(--gold);display:grid;place-items:center;font:600 26px var(--head);color:#10130a;letter-spacing:.04em}
-h1{font:600 32px/1.1 var(--head);letter-spacing:.06em;text-transform:uppercase;margin:0}
-.sub{color:var(--mut);font-size:15px;letter-spacing:.04em}
-.partbar{display:none;margin:22px 0 4px}
-.partbar.on{display:block}
-.pt{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-family:var(--head);letter-spacing:.08em;text-transform:uppercase}
-.pt b{font-weight:600;font-size:22px;color:var(--gold)}.pt span{color:var(--mut);font-size:16px;font-family:var(--body);letter-spacing:0;text-transform:none}
-.bar{height:12px;border-radius:7px;background:#0a0c07;border:1px solid var(--line);overflow:hidden;margin-top:8px}
-.bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--olive),var(--gold));transition:width .5s cubic-bezier(.2,.8,.2,1)}
-.hide{display:none!important}
-.panel{background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:18px;padding:30px;margin:18px 0;box-shadow:0 10px 40px rgba(0,0,0,.35);animation:rise .35s ease}
-@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-button,input{font:inherit;color:var(--tx)}
-.btn{display:block;width:100%;min-height:62px;padding:14px 20px;margin:12px 0;border-radius:14px;border:1px solid var(--line);background:#1d2316;cursor:pointer;text-align:left;overflow-wrap:anywhere;transition:background .15s,border-color .15s,transform .1s}
-.btn:hover:not([disabled]){background:#252d1b;border-color:var(--olive2)}
-.btn:active:not([disabled]){transform:scale(.995)}
-.btn.primary{background:linear-gradient(180deg,#e2c15e,var(--gold));color:#17130a;border-color:var(--gold);font-weight:700;text-align:center;letter-spacing:.02em}
-.btn.primary:hover:not([disabled]){background:linear-gradient(180deg,#ecce70,#e0bb52)}
-.btn.ghost{text-align:center;color:var(--mut);background:none;min-height:48px;font-size:17px}
-.btn.ok{background:#14301f;border-color:var(--ok)}.btn.bad{background:#361a1c;border-color:var(--bad)}
-.btn.dim{opacity:.45}.btn[disabled]{cursor:default}
-.btn .k{display:inline-grid;place-items:center;width:34px;height:34px;margin-right:14px;border-radius:9px;background:#0d100a;border:1px solid var(--line);color:var(--gold);font:600 17px var(--head)}
-.btn.ok .k{border-color:var(--ok);color:var(--ok)}.btn.bad .k{border-color:var(--bad);color:var(--bad)}
-input[type=text]{width:100%;min-height:64px;padding:12px 18px;border-radius:14px;border:1px solid var(--line);background:#0a0c07;font-size:22px}
-input:focus,.btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-input[disabled]{opacity:.7}
-label{display:block;margin:0 0 10px;color:var(--mut);font-size:17px}
-.qmeta{display:flex;justify-content:space-between;gap:12px;color:var(--mut);font-size:15px;letter-spacing:.04em;text-transform:uppercase}
-.q{font-size:30px;line-height:1.3;font-weight:600;margin:12px 0 22px;overflow-wrap:anywhere}
-.fb{display:flex;gap:12px;align-items:flex-start;padding:16px 18px;border-radius:14px;margin:16px 0;font-weight:600;overflow-wrap:anywhere;animation:pop .3s ease}
-.fb .ic{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#0d100a}
-.fb.ok{background:#14301f;color:var(--ok)}.fb.ok .ic{background:var(--ok)}
-.fb.bad{background:#361a1c;color:#ffc9c9;animation:pop .3s ease,shake .35s}.fb.bad .ic{background:var(--bad)}
-.fb.chk{background:#1d2316;color:var(--gold)}.fb.chk .ic{background:none;color:var(--gold);animation:spin 1s linear infinite}
-.fb small{display:block;font-weight:400;color:var(--mut);margin-top:4px}
-@keyframes pop{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
-@keyframes shake{20%{transform:translateX(-7px)}60%{transform:translateX(7px)}100%{transform:none}}
-@keyframes spin{to{transform:rotate(360deg)}}
-.big{font:600 40px/1.15 var(--head);letter-spacing:.04em;margin:0 0 8px;overflow-wrap:anywhere}
-.mut{color:var(--mut)}
-.hint{color:var(--mut);font-size:15px;text-align:center;margin-top:6px}
-.row{display:flex;gap:14px}.row>*{flex:1}
-@media(max-width:560px){body{font-size:17px}.panel{padding:20px}.q{font-size:23px}.big{font-size:30px}h1{font-size:23px}.badge{width:44px;height:44px;font-size:20px}.pt b{font-size:18px}input[type=text]{font-size:18px}.row{flex-direction:column;gap:0}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Source+Serif+4:wght@400;600&family=Stardos+Stencil:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+
 </head>
 <body>
 <main>
-<header><div class="badge">GK</div><div><h1>JROTC General Knowledge</h1><div class="sub">2026-2027 In-Ranks Inspection</div></div></header>
+<header><div class="badge" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3"><circle cx="32" cy="32" r="29"/><circle cx="32" cy="32" r="23" stroke-width="1.5"/><path d="M16 34l16-11 16 11M16 43l16-11 16 11M16 52l16-11 16 11" stroke-linejoin="miter"/><path d="M32 6l2.4 5h-4.8z" fill="currentColor"/></svg></div><div><h1>JROTC General Knowledge</h1><div class="sub">Field Manual // In-Ranks Inspection 2026-27</div></div></header>
 
 <div class="partbar" id="partbar"><div class="pt"><b id="ptitle"></b><span id="pcount"></span></div><div class="bar"><i id="bar"></i></div></div>
 
+<div class="note hide" id="roundNote" style="text-align:center;color:var(--stamp);font-weight:700"></div>
+
 <section id="vName" class="hide">
   <form class="panel" id="form" autocomplete="off">
-    <label for="nm">What's your name?</label>
+    <label for="nm">Cadet name (for the class board)</label>
     <input type="text" id="nm" maxlength="20" placeholder="Your name" autocapitalize="words" autocorrect="off">
-    <div class="hide" id="nmErr" style="color:var(--bad);margin-top:8px;font-size:16px">Enter your name to start.</div>
-    <p class="mut" style="font-size:16px;margin:16px 0 0">Part 1 is multiple choice, Part 2 is typed answers. Every question has to be answered correctly. Misses come back until you have them.</p>
+    <div class="hide" id="nmErr" style="color:var(--bad);margin-top:8px;font:700 15px var(--mono)">Enter your name to start.</div>
+    <p class="mut" style="font-size:17px;margin:16px 0 0">Part 1 is multiple choice, Part 2 is typed answers. Every question has to be answered correctly. Misses come back until you have them.</p>
     <button class="btn primary" style="margin-top:20px" id="start">Start</button>
   </form>
 </section>
@@ -118,6 +70,7 @@ label{display:block;margin:0 0 10px;color:var(--mut);font-size:17px}
 <section id="vDone" class="hide">
   <div class="panel" style="text-align:center">
     <div class="big" id="doneTitle"></div>
+    <div class="seal">Mastered</div>
     <p class="mut" id="doneSub"></p>
   </div>
 </section>
@@ -132,17 +85,35 @@ var Q=window.GKQ,Gr=window.GKGrade,CARDS=window.GK_CARDS;
 var $=function(i){return document.getElementById(i)};
 function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
-var K="jrotc:name",name="",q1=null,q2=null,cur=null,answered=true,verdict=null,busy=false;
+var K="jrotc:name",KC="jrotc:cid",BOARD="https://jrotc-class-board.thecoolwolfguy09.workers.dev",name="",cid="",round=null,misses=0,sending=false,dirty=false,q1=null,q2=null,cur=null,answered=true,verdict=null,busy=false;
 function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
 function show(v){["vName","vQ1","vMid","vQ2","vDone"].forEach(function(x){$(x).classList.toggle("hide",x!==v)})}
 function clean(s){return String(s).replace(/[\u0000-\u001f\u007f<>]/g,"").replace(/\s+/g," ").trim().slice(0,20).trim()}
 function progress(q,title){$("partbar").classList.add("on");$("ptitle").textContent=title;$("pcount").textContent=q.mastered()+" / "+q.total+" mastered";$("bar").style.width=(100*q.mastered()/q.total)+"%"}
 function mark(box,ok,main,sub){box.className="fb "+(ok?"ok":"bad");box.textContent="";box.appendChild(el("span","ic",ok?"✓":"✕"));var d=el("div");d.appendChild(document.createTextNode(main));if(sub)d.appendChild(el("small",null,sub));box.appendChild(d)}
 
+// ---- class board reporting (never blocks the drill; failures are ignored) ----
+function getCid(){var c=lsGet(KC);if(!c||!/^[a-z0-9]{8,32}$/.test(c)){c="";for(var i=0;i<16;i++)c+="abcdefghijklmnopqrstuvwxyz0123456789".charAt(Math.floor(Math.random()*36));lsSet(KC,c)}return c}
+function snap(fin){var n2=Q.part2(CARDS).length;return{cid:cid,name:name,round:round,part:q2?2:1,p1:q2?Q.part1(CARDS).length:q1.mastered(),p1t:Q.part1(CARDS).length,p2:q2?q2.mastered():0,p2t:n2,misses:misses,done:!!fin}}
+function report(fin){
+  if(!name)return;if(sending){dirty=fin?"fin":(dirty||true);return}
+  sending=true;var body=snap(fin||dirty==="fin");dirty=false;
+  var ctl=new AbortController(),t=setTimeout(function(){ctl.abort()},6000);
+  fetch(BOARD+"/progress",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body),signal:ctl.signal})
+    .then(function(r){clearTimeout(t);return r.json()}).then(function(j){
+      sending=false;
+      if(j&&j.round&&j.round!==round){var had=round;round=j.round;if(had)newRound();else report(body.done)}
+      else if(dirty)report()
+    }).catch(function(){sending=false;clearTimeout(t)});
+}
+function newRound(){ // the teacher reset the board: start the drill fresh
+  misses=0;q2=null;q1=Q.makeQueue(Q.part1(CARDS));$("roundNote").textContent="NEW ROUND STARTED. Your progress was reset.";$("roundNote").classList.remove("hide");ask1();report();
+}
+
 // ---- name ----
 function nameScreen(){show("vName");$("partbar").classList.remove("on");$("nm").value=clean(lsGet(K)||"");$("nm").focus();$("nm").select()}
 $("form").onsubmit=function(e){e.preventDefault();var n=clean($("nm").value);if(!n){$("nmErr").classList.remove("hide");return}
-  name=n;lsSet(K,name);q1=Q.makeQueue(Q.part1(CARDS));ask1()};
+  name=n;lsSet(K,name);cid=getCid();round=null;misses=0;q2=null;$("roundNote").classList.add("hide");q1=Q.makeQueue(Q.part1(CARDS));ask1();report()};
 
 // ---- part 1 ----
 function ask1(){
@@ -155,7 +126,7 @@ function ask1(){
 function pick(i){
   if(answered)return;answered=true;var ok=i===cur.ch.correct,bs=$("choices").children;
   for(var k=0;k<bs.length;k++){bs[k].disabled=true;if(k===cur.ch.correct)bs[k].classList.add("ok");else if(k===i)bs[k].classList.add("bad");else bs[k].classList.add("dim")}
-  q1.answer(ok);progress(q1,"Part 1: Multiple Choice");
+  q1.answer(ok);if(!ok)misses++;progress(q1,"Part 1: Multiple Choice");report();
   mark($("fb1"),ok,ok?"Correct.":"Wrong. Correct answer: "+cur.a,ok?null:"This one comes back in a few questions.");
   $("after1").classList.remove("hide");$("hint1").classList.add("hide");
   $("next1").textContent=q1.isDone()?"Continue (Enter)":"Next (Enter)";$("next1").focus();
@@ -164,7 +135,7 @@ function adv1(){if(!answered)return;if(q1.isDone())mid();else ask1()}
 $("next1").onclick=adv1;
 
 // ---- between ----
-function mid(){show("vMid");$("midTitle").textContent="Part 1 mastered: "+q1.total+" / "+q1.total;$("go2").focus()}
+function mid(){report();show("vMid");$("midTitle").textContent="Part 1 mastered: "+q1.total+" / "+q1.total;$("go2").focus()}
 $("go2").onclick=function(){q2=Q.makeQueue(Q.part2(CARDS));ask2()};
 
 // ---- part 2 ----
@@ -186,7 +157,7 @@ function finish2(ok,source,localRes){
   mark($("fb2"),ok,ok?"Correct.":"Wrong. Correct answer: "+cur.a,ok?sub:(sub||"This one comes back in a few questions."));
   $("override").classList.toggle("hide",ok||source==="ai");
   $("after2").classList.remove("hide");$("hint2").classList.add("hide");$("next2").focus();
-  q2.answer(ok);progress(q2,"Part 2: Type the Answer");
+  q2.answer(ok);if(!ok)misses++;progress(q2,"Part 2: Type the Answer");report(q2.isDone());
   $("next2").textContent=q2.isDone()?"Finish (Enter)":"Next (Enter)";answered=true;busy=false;
 }
 $("form2").onsubmit=function(e){
@@ -202,12 +173,12 @@ $("form2").onsubmit=function(e){
 $("override").onclick=function(){ // local-only verdict was wrong and the check was unavailable: take it back
   if(!verdict||verdict.ok)return;
   verdict.ok=true;$("override").classList.add("hide");mark($("fb2"),true,"Marked correct.");
-  q2.forgive(cur);progress(q2,"Part 2: Type the Answer");$("next2").textContent=q2.isDone()?"Finish (Enter)":"Next (Enter)";
+  q2.forgive(cur);if(misses>0)misses--;progress(q2,"Part 2: Type the Answer");report(q2.isDone());$("next2").textContent=q2.isDone()?"Finish (Enter)":"Next (Enter)";
 };
 function adv2(){if(!answered)return;if(q2.isDone())done();else ask2()}
 $("next2").onclick=adv2;
 
-function done(){show("vDone");$("doneTitle").textContent=name+" — all "+q2.total+" mastered";$("doneSub").textContent="Part 1 and Part 2 complete. Reload to run it again."}
+function done(){show("vDone");$("doneTitle").textContent=name+" — all "+q2.total+" mastered";$("doneSub").textContent="Part 1 and Part 2 complete. Reload to run it again.";report(true)}
 
 document.addEventListener("keydown",function(e){
   if(e.ctrlKey||e.metaKey||e.altKey)return;
