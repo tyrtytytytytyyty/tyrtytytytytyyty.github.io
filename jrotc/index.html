@@ -78,6 +78,7 @@
 <script src="cards.js"></script>
 <script src="quiz.js"></script>
 <script src="grade.js"></script>
+<script src="namefilter.js"></script>
 <script>
 (function(){
 var API="https://jrotc-grade.thecoolwolfguy09.workers.dev/grade";
@@ -85,15 +86,21 @@ var Q=window.GKQ,Gr=window.GKGrade,CARDS=window.GK_CARDS;
 var $=function(i){return document.getElementById(i)};
 function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
-var K="jrotc:name",KC="jrotc:cid",BOARD="https://jrotc-class-board.thecoolwolfguy09.workers.dev",name="",cid="",round=null,misses=0,sending=false,dirty=false,q1=null,q2=null,cur=null,answered=true,verdict=null,busy=false;
+var COOL=1500,coolUntil=0,K="jrotc:name",KC="jrotc:cid",BOARD="https://jrotc-class-board.thecoolwolfguy09.workers.dev",name="",cid="",round=null,misses=0,sending=false,dirty=false,q1=null,q2=null,cur=null,answered=true,verdict=null,busy=false;
 function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
 function show(v){["vName","vQ1","vMid","vQ2","vDone"].forEach(function(x){$(x).classList.toggle("hide",x!==v)})}
 function clean(s){return String(s).replace(/[\u0000-\u001f\u007f<>]/g,"").replace(/\s+/g," ").trim().slice(0,20).trim()}
 function progress(q,title){$("partbar").classList.add("on");$("ptitle").textContent=title;$("pcount").textContent=q.mastered()+" / "+q.total+" mastered";$("bar").style.width=(100*q.mastered()/q.total)+"%"}
+function cool(btn,label){coolUntil=Date.now()+COOL;btn.disabled=true;btn.textContent="Wait...";setTimeout(function(){btn.disabled=false;btn.textContent=label;if(btn.offsetParent)btn.focus()},COOL)}
+function needTxt(n){return n>0?"Correct, but this card was missed before: "+n+" more clean answer"+(n>1?"s":"")+" (separate attempts) needed.":null}
 function mark(box,ok,main,sub){box.className="fb "+(ok?"ok":"bad");box.textContent="";box.appendChild(el("span","ic",ok?"✓":"✕"));var d=el("div");d.appendChild(document.createTextNode(main));if(sub)d.appendChild(el("small",null,sub));box.appendChild(d)}
 
 // ---- class board reporting (never blocks the drill; failures are ignored) ----
-function getCid(){var c=lsGet(KC);if(!c||!/^[a-z0-9]{8,32}$/.test(c)){c="";for(var i=0;i<16;i++)c+="abcdefghijklmnopqrstuvwxyz0123456789".charAt(Math.floor(Math.random()*36));lsSet(KC,c)}return c}
+// one id per browser TAB (sessionStorage), so two tabs or two cadets on one computer never collide; a reload keeps the id
+function ssGet(k){try{return sessionStorage.getItem(k)}catch(e){return null}}
+function ssSet(k,v){try{sessionStorage.setItem(k,v)}catch(e){}}
+var memCid="";
+function getCid(fresh){var c=fresh?"":(ssGet(KC)||memCid);if(!c||!/^[a-z0-9]{8,32}$/.test(c)){c="";for(var i=0;i<16;i++)c+="abcdefghijklmnopqrstuvwxyz0123456789".charAt(Math.floor(Math.random()*36));ssSet(KC,c)}memCid=c;return c}
 function snap(fin){var n2=Q.part2(CARDS).length;return{cid:cid,name:name,round:round,part:q2?2:1,p1:q2?Q.part1(CARDS).length:q1.mastered(),p1t:Q.part1(CARDS).length,p2:q2?q2.mastered():0,p2t:n2,misses:misses,done:!!fin}}
 function report(fin){
   if(!name)return;if(sending){dirty=fin?"fin":(dirty||true);return}
@@ -102,9 +109,14 @@ function report(fin){
   fetch(BOARD+"/progress",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body),signal:ctl.signal})
     .then(function(r){clearTimeout(t);return r.json()}).then(function(j){
       sending=false;
+      if(j&&j.banned){removed();return}
       if(j&&j.round&&j.round!==round){var had=round;round=j.round;if(had)newRound();else report(body.done)}
       else if(dirty)report()
     }).catch(function(){sending=false;clearTimeout(t)});
+}
+function removed(){ // instructor removed this cadet from the board
+  name="";q1=null;q2=null;cid=getCid(true);round=null;nameScreen();
+  $("nmErr").textContent="The instructor removed that name from the board. Pick a different name.";$("nmErr").classList.remove("hide");
 }
 function newRound(){ // the teacher reset the board: start the drill fresh
   misses=0;q2=null;q1=Q.makeQueue(Q.part1(CARDS));$("roundNote").textContent="NEW ROUND STARTED. Your progress was reset.";$("roundNote").classList.remove("hide");ask1();report();
@@ -112,7 +124,8 @@ function newRound(){ // the teacher reset the board: start the drill fresh
 
 // ---- name ----
 function nameScreen(){show("vName");$("partbar").classList.remove("on");$("nm").value=clean(lsGet(K)||"");$("nm").focus();$("nm").select()}
-$("form").onsubmit=function(e){e.preventDefault();var n=clean($("nm").value);if(!n){$("nmErr").classList.remove("hide");return}
+$("form").onsubmit=function(e){e.preventDefault();var n=clean($("nm").value);if(!n){$("nmErr").textContent="Enter your name to start.";$("nmErr").classList.remove("hide");return}
+  if(window.GKNameFilter.bad(n)){$("nmErr").textContent="That name is not allowed. Use your real first name or a clean nickname.";$("nmErr").classList.remove("hide");return}
   name=n;lsSet(K,name);cid=getCid();round=null;misses=0;q2=null;$("roundNote").classList.add("hide");q1=Q.makeQueue(Q.part1(CARDS));ask1();report()};
 
 // ---- part 1 ----
@@ -127,11 +140,12 @@ function pick(i){
   if(answered)return;answered=true;var ok=i===cur.ch.correct,bs=$("choices").children;
   for(var k=0;k<bs.length;k++){bs[k].disabled=true;if(k===cur.ch.correct)bs[k].classList.add("ok");else if(k===i)bs[k].classList.add("bad");else bs[k].classList.add("dim")}
   q1.answer(ok);if(!ok)misses++;progress(q1,"Part 1: Multiple Choice");report();
-  mark($("fb1"),ok,ok?"Correct.":"Wrong. Correct answer: "+cur.a,ok?null:"This one comes back in a few questions.");
+  mark($("fb1"),ok,ok?"Correct.":"Wrong. Correct answer: "+cur.a,ok?needTxt(q1.need(cur)):"This card's progress is wiped. It comes back reshuffled and needs 2 correct in a row.");
   $("after1").classList.remove("hide");$("hint1").classList.add("hide");
-  $("next1").textContent=q1.isDone()?"Continue (Enter)":"Next (Enter)";$("next1").focus();
+  var l1=q1.isDone()?"Continue (Enter)":"Next (Enter)";$("next1").textContent=l1;$("next1").disabled=false;
+  if(ok)$("next1").focus();else cool($("next1"),l1);
 }
-function adv1(){if(!answered)return;if(q1.isDone())mid();else ask1()}
+function adv1(){if(!answered||Date.now()<coolUntil)return;if(q1.isDone())mid();else ask1()}
 $("next1").onclick=adv1;
 
 // ---- between ----
@@ -150,15 +164,17 @@ function checkRemote(input){
     .then(function(r){clearTimeout(t);if(!r.ok)throw 0;return r.json()}).then(function(j){if(typeof j.correct!=="boolean")throw 0;return j.correct});
 }
 function finish2(ok,source,localRes){
-  verdict={ok:ok,source:source};$("ans").disabled=true;
+  verdict={ok:ok,source:source};$("ans").disabled=true;q2.answer(ok);if(!ok)misses++;
   var sub=null;
   if(!ok&&localRes&&localRes.missing&&localRes.missing.length)sub="Missing: "+localRes.missing.join(", ");
   else if(ok&&source==="ai")sub="Accepted after a closer check.";
-  mark($("fb2"),ok,ok?"Correct.":"Wrong. Correct answer: "+cur.a,ok?sub:(sub||"This one comes back in a few questions."));
+  if(ok&&needTxt(q2.need(cur)))sub=needTxt(q2.need(cur));
+  mark($("fb2"),ok,ok?"Correct.":"Wrong. Correct answer: "+cur.a,ok?sub:(sub||"This card's progress is wiped. It comes back and needs 2 correct in a row."));
   $("override").classList.toggle("hide",ok||source==="ai");
-  $("after2").classList.remove("hide");$("hint2").classList.add("hide");$("next2").focus();
-  q2.answer(ok);if(!ok)misses++;progress(q2,"Part 2: Type the Answer");report(q2.isDone());
-  $("next2").textContent=q2.isDone()?"Finish (Enter)":"Next (Enter)";answered=true;busy=false;
+  $("after2").classList.remove("hide");$("hint2").classList.add("hide");
+  progress(q2,"Part 2: Type the Answer");report(q2.isDone());
+  var l2=q2.isDone()?"Finish (Enter)":"Next (Enter)";$("next2").textContent=l2;$("next2").disabled=false;answered=true;busy=false;
+  if(ok)$("next2").focus();else cool($("next2"),l2);
 }
 $("form2").onsubmit=function(e){
   e.preventDefault();if(answered||busy)return;var input=$("ans").value.trim();if(!input)return;
@@ -175,7 +191,7 @@ $("override").onclick=function(){ // local-only verdict was wrong and the check 
   verdict.ok=true;$("override").classList.add("hide");mark($("fb2"),true,"Marked correct.");
   q2.forgive(cur);if(misses>0)misses--;progress(q2,"Part 2: Type the Answer");report(q2.isDone());$("next2").textContent=q2.isDone()?"Finish (Enter)":"Next (Enter)";
 };
-function adv2(){if(!answered)return;if(q2.isDone())done();else ask2()}
+function adv2(){if(!answered||Date.now()<coolUntil)return;if(q2.isDone())done();else ask2()}
 $("next2").onclick=adv2;
 
 function done(){show("vDone");$("doneTitle").textContent=name+" — all "+q2.total+" mastered";$("doneSub").textContent="Part 1 and Part 2 complete. Reload to run it again.";report(true)}

@@ -28,7 +28,9 @@ assert.equal(seen.indexOf(first.id), 3); // returned after 3 others
 const q2 = Q.makeQueue(P1.slice(0, 5), rnd); let misses = 0; guard = 0;
 while (!q2.isDone() && guard++ < 200) { const c = q2.current(); const ok = !(c.id % 2 === 0 && misses++ < 3); q2.answer(ok); }
 assert(q2.isDone() && q2.mastered() === 5 && misses >= 3);
-const q3 = Q.makeQueue(P1.slice(0, 1), rnd); q3.answer(false); assert(!q3.isDone()); assert(q3.current()); q3.answer(true); assert(q3.isDone());
+const q3 = Q.makeQueue(P1.slice(0, 1), rnd); q3.answer(false); assert(!q3.isDone()); assert(q3.current()); q3.answer(true); assert(!q3.isDone() && q3.mastered() === 0); q3.answer(false); q3.answer(true); assert(!q3.isDone()); q3.answer(true); assert(q3.isDone() && q3.mastered() === 1);
+// first-try-correct counts at once; a guess after a miss never does
+const q5 = Q.makeQueue(P1.slice(0, 2), rnd); q5.answer(true); assert.equal(q5.mastered(), 1);
 // forgive: taking back a miss removes the requeued copy and counts it mastered
 const q4 = Q.makeQueue(P1.slice(0, 3), rnd); const c4 = q4.answer(false); q4.forgive(c4);
 assert.equal(q4.mastered(), 1); assert.equal(q4.remaining(), 2);

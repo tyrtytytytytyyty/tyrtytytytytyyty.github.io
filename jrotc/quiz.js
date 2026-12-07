@@ -16,16 +16,22 @@
   // Mastery queue. A miss goes back in after `gap` other questions and returns until answered correctly.
   function makeQueue(cards, rnd, gap) {
     gap = gap == null ? 3 : gap;
-    var q = shuffle(cards, rnd), done = {}, mastered = 0, total = cards.length;
+    var NEED = 2, miss = {}, streak = {}, q = shuffle(cards, rnd), done = {}, mastered = 0, total = cards.length;
     return {
       total: total,
       current: function () { return q.length ? q[0] : null; },
+      // First-try correct = mastered. A miss wipes the card's progress: it comes back (new shuffle) and
+      // must then be answered correctly NEED times in a row on separate later attempts. Blind guessing never pays.
       answer: function (ok) {
         var c = q.shift();
-        if (ok) { if (!done[c.id]) { done[c.id] = 1; mastered++; } }
-        else q.splice(Math.min(q.length, gap), 0, c);
+        if (ok) {
+          if (!miss[c.id]) { if (!done[c.id]) { done[c.id] = 1; mastered++; } }
+          else { streak[c.id] = (streak[c.id] || 0) + 1; if (streak[c.id] >= NEED) { if (!done[c.id]) { done[c.id] = 1; mastered++; } } else q.splice(Math.min(q.length, gap), 0, c); }
+        } else { miss[c.id] = 1; streak[c.id] = 0; q.splice(Math.min(q.length, gap), 0, c); }
         return c;
       },
+      // how many more clean answers this card still needs after a miss (0 = none / mastered)
+      need: function (c) { return done[c.id] || !miss[c.id] ? 0 : NEED - (streak[c.id] || 0); },
       // take back a miss: drop the requeued copy and count the card as mastered
       forgive: function (c) {
         for (var i = 0; i < q.length; i++) if (q[i].id === c.id) { q.splice(i, 1); break; }
