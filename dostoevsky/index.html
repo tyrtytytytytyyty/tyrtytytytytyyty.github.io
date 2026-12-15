@@ -92,16 +92,24 @@ const clock=t=>[Math.floor(t/60),Math.floor(t%60)].map(n=>String(n).padStart(2,'
 let key,chapters,current,pending,corpus,active,timer
 const chapter=id=>chapters[Number(id)-1]
 function tokenize(x){return x.toLowerCase().replaceAll('’',"'").match(/[\p{L}\p{M}\p{N}]+(?:'[\p{L}\p{M}\p{N}]+)*/gu)||[]}
-function prepare(segments){
+function prepare(segments,aliases={}){
  const words=[]
  for(const s of segments){
   const tokens=tokenize(s.x)
-  for(const k of tokens) words.push({c:s.c,t:s.t,x:tokens.length===1?s.x:k,k})
+  for(const raw of tokens){
+   const base=raw.replace(/'s$/,'')
+   const k=Object.hasOwn(aliases,base)?aliases[base]+raw.slice(base.length):raw
+   words.push({c:s.c,t:s.t,x:tokens.length===1?s.x:raw,k})
+  }
  }
+ words.aliases=aliases
  return words
 }
 function search(words,q){
- const keys=tokenize(q), hits=[]
+ const keys=tokenize(q).map(raw=>{
+  const base=raw.replace(/'s$/,'')
+  return Object.hasOwn(words.aliases,base)?words.aliases[base]+raw.slice(base.length):raw
+ }), hits=[]
  if(keys.length)outer:for(let i=0;i<=words.length-keys.length;i++){
   if(words[i].k!==keys[0])continue
   for(let j=1;j<keys.length;j++)if(words[i+j].c!==words[i].c||words[i+j].k!==keys[j])continue outer
@@ -130,7 +138,7 @@ function render(){
   highlight();return
  }
  const hits=search(corpus,q)
- $('count').textContent=hits.length.toLocaleString()+(hits.length===1?' match':' matches')+' · Auto-captions'
+ $('count').textContent=hits.length.toLocaleString()+(hits.length===1?' match':' matches')+' · Auto-captions with name variants'
  let offset=0
  function show(){
   for(const {i,n,c,t} of hits.slice(offset,offset+60)){
@@ -216,7 +224,7 @@ async function unlock(value){
   if(r.status===403){$('message').textContent='Key not recognized. Try again.';return}
   if(!r.ok)throw Error()
   const data=await r.json()
-  chapters=data.chapters;corpus=prepare(data.segments)
+  chapters=data.chapters;corpus=prepare(data.segments,data.aliases)
   key=value;save('key',key);$('key').value=''
   $('rate').value=read('rate')||'1'
   load(chapter(read('last'))||chapters[0],undefined,false)
