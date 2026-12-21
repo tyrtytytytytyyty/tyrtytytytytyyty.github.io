@@ -1,107 +1,87 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="robots" content="noindex, nofollow, noarchive">
-<meta name="theme-color" content="#010f18">
-<title>The Offer · TextBuddy</title>
-<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="../cc.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Founding client pricing | TextBuddy</title>
+  <meta name="description" content="For the first 3 clients, $1,000 upfront covers setup and the first 30 days live. Then $399/month, month-to-month.">
+  <link rel="icon" href="../mark.svg" type="image/svg+xml">
+  <link rel="preload" href="../fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="../cc.js"></script>
+  <link rel="stylesheet" href="../cc.css">
 </head>
 <body>
-<nav class="nav" aria-label="Pages">
-  <a class="brand" href="../">tyy<span>·</span>cc</a>
-  <a class="l" href="../">Start</a>
-  <a class="l" href="../overview/">Overview</a>
-  <a class="l" href="../proof/">Proof</a>
-  <a class="l" href="../how-it-works/">How it works</a>
-  <a class="l" href="./" aria-current="page">Offer</a>
-</nav>
-
-<header class="scene hero">
-  <div class="media" aria-hidden="true"><img src="../media/keys.jpg" alt=""></div>
-  <div class="copy">
-    <p class="eyebrow">04 · The offer</p>
-    <h1>One offer. Everything included.</h1>
-    <p class="lede">It includes the privacy layer, the setup work, hosting, the AI costs and me. If something breaks, you text a person, not a support queue.</p>
-  </div>
-  <a class="cue" href="#tiers">Scroll <span aria-hidden="true">↓</span></a>
-</header>
-
-<main>
-<section class="band" id="tiers">
-  <div class="wrap">
-    <p class="eyebrow tag reveal">Pricing</p>
-    <h2 class="reveal">Pay once to set it up, then monthly to keep it running.</h2>
-    <div class="tiers reveal" style="grid-template-columns:1fr;max-width:620px">
-      <div class="tier pick">
-        <span class="name">The system</span>
-        <h3>Your customer line and your whole business, by text</h3>
-        <p class="price">$1,000<small>setup</small></p>
-        <p class="then">then $499 / month</p>
-        <ul>
-          <li>Answers customer questions 24/7 on email, website chat and Facebook Messenger, trained on your services, prices, hours and policies</li>
-          <li>Your own text number: customers check their order, appointment, who's coming and what they owe, matched to their phone number</li>
-          <li>Booking requests by text, which you confirm</li>
-          <li>You text your business: today's jobs, what's booked, what's open, today's profit</li>
-          <li>Your crew texts for their own schedule, addresses and access codes, and sees nothing else</li>
-          <li>Connected to your booking app, point-of-sale or spreadsheet</li>
-          <li>Refunds, billing and complaints go straight to you</li>
-          <li>Customer identities never reach the AI company</li>
-        </ul>
-        <p class="status"><b>Customer line built and tested</b> · live demo ready. Text-number and business connections tested in simulation, connected per business at setup.</p>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast">
+    <div class="wrap bar">
+      <a class="brand" href="../" aria-label="TextBuddy home"><svg class="mark" viewBox="0 0 36 34" aria-hidden="true"><path fill="currentColor" d="M1 5a4 4 0 0 1 4-4h17a4 4 0 0 1 4 4v2H14a7 7 0 0 0-7 7v6l-6 5z"/><path fill="currentColor" d="M10 14a4 4 0 0 1 4-4h17a4 4 0 0 1 4 4v19l-7-6H14a4 4 0 0 1-4-4z"/></svg>TextBuddy</a>
+      <nav id="pages" aria-label="Main">
+          <a href="../overview/">Overview</a>
+          <a href="../how-it-works/">How it works</a>
+          <a href="../proof/">Proof</a>
+          <a href="../offer/" aria-current="page">Pricing</a>
+      </nav>
+      <div class="tools">
+        <button id="theme" aria-label="Toggle dark mode" hidden><svg aria-hidden="true" class="" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+        <a class="button small" href="mailto:tyc009@yahoo.com?subject=TextBuddy%20%E2%80%94%202-minute%20demo">See a 2-minute demo</a>
+        <button id="menu" aria-expanded="false" aria-controls="pages" aria-label="Open navigation" hidden><span></span><span></span></button>
       </div>
     </div>
-  </div>
-</section>
-
-<section class="band">
-  <div class="wrap">
-    <p class="eyebrow tag reveal">How it compares</p>
-    <h2 class="reveal">What businesses around here pay now.</h2>
-    <div class="tblwrap reveal">
-      <table class="tbl">
-        <thead><tr><th>Option</th><th>Typical cost</th><th>Says who sees your customers' data?</th></tr></thead>
-        <tbody>
-          <tr><td>Human answering service</td><td class="num">$150–600 / mo</td><td>A stranger reads every message</td></tr>
-          <tr><td>AI chat or receptionist agencies</td><td class="num">$500–1,750 setup + $99–1,500 / mo</td><td>None of the local ones we checked say</td></tr>
-          <tr><td>Messaging platforms (Podium-style)</td><td class="num">~$400–800 / mo</td><td>Your data is in their cloud</td></tr>
-          <tr class="hl"><td>This text line</td><td class="num">$1,000 setup + $499 / mo</td><td>The AI never learns who anyone is</td></tr>
-        </tbody>
-      </table>
+  </header>
+  <main id="main" class="wrap">
+    <section class="hero">
+      <div>
+        <p class="label">For the first 3 clients</p>
+        <h1>Founding client<br> pricing</h1>
+      </div>
+      <div class="intro"><p>One text number for new inquiries, member appointments, staff shifts and owner questions. The first 30 days live are included in the upfront payment.</p><a class="button" href="mailto:tyc009@yahoo.com?subject=TextBuddy%20%E2%80%94%202-minute%20demo"><svg aria-hidden="true" class="" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></svg>See a 2-minute demo</a></div>
+    </section>
+    <section class="prices" aria-label="Payment schedule">
+      <div><h2>$1,000 <span>upfront</span></h2><p>Setup and the first 30 days live.</p></div>
+      <div><h2>$399<span>/month</span></h2><p>Month-to-month after the first 30 days.</p></div>
+    </section>
+    <section class="band ">
+      <div class="section-title">
+        <p class="label">Getting started</p>
+        <h2>Setting up your line.</h2>
+        
+      </div>
+      <dl class="rows numbered">
+        <div><dt>Business details</dt><dd>Share your public prices, services and policies, along with the inquiries you want your team to handle.</dd></div>
+        <div><dt>Records and access</dt><dd>Supply roster and schedule exports. We match numbers to roles and check what each person can see.</dd></div>
+        <div><dt>Before launch</dt><dd>Walk through common questions, try the line from different roles and agree on who follows up on new inquiries.</dd></div>
+      </dl>
+    </section>
+    <section class="band ">
+      <div class="section-title">
+        <p class="label">Common questions</p>
+        <h2>Before you sign up.</h2>
+        <a class="inline" href="../proof/">See test results</a>
+      </div>
+      <div class="questions">
+        <details open><summary>How do I see the demo?</summary><p>Email Tyrese using the demo link. The two-minute walkthrough uses fictional MaxFit records, so you can see the replies without sharing your own files.</p></details>
+        <details><summary>Does anyone need a new app?</summary><p>No. Prospects, members, staff and owners use the texting app already on their phones.</p></details>
+        <details><summary>How quickly does the line reply?</summary><p>Replies take seconds to about a minute. Requests that need a person, such as confirming a booking, depend on your team’s availability.</p></details>
+        <details><summary>How do schedules stay current?</summary><p>Your team supplies updated exports when records change. Answers reflect the latest files provided.</p></details>
+      </div>
+    </section>
+    <section class="close">
+      <div><h2>See the MaxFit demo.</h2>
+      <p>Email Tyrese for a two-minute look at all four conversations.</p></div>
+      <a class="button" href="mailto:tyc009@yahoo.com?subject=TextBuddy%20%E2%80%94%202-minute%20demo"><svg aria-hidden="true" class="" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></svg>See a 2-minute demo</a>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap foot">
+      <div><a class="brand" href="../" aria-label="TextBuddy home"><svg class="mark" viewBox="0 0 36 34" aria-hidden="true"><path fill="currentColor" d="M1 5a4 4 0 0 1 4-4h17a4 4 0 0 1 4 4v2H14a7 7 0 0 0-7 7v6l-6 5z"/><path fill="currentColor" d="M10 14a4 4 0 0 1 4-4h17a4 4 0 0 1 4 4v19l-7-6H14a4 4 0 0 1-4-4z"/></svg>TextBuddy</a><p>Built by Tyrese Chatman</p></div>
+      <nav aria-label="Footer">
+          <a href="../overview/">Overview</a>
+          <a href="../how-it-works/">How it works</a>
+          <a href="../proof/">Proof</a>
+          <a href="../offer/" aria-current="page">Pricing</a>
+      </nav>
+      <a class="contact" href="mailto:tyc009@yahoo.com?subject=TextBuddy%20%E2%80%94%202-minute%20demo">tyc009@yahoo.com</a>
     </div>
-    <p class="fine reveal">Prices from public pricing pages, checked October 2026.</p>
-  </div>
-</section>
-
-<section class="band">
-  <div class="wrap">
-    <p class="eyebrow tag reveal">What setup actually is</p>
-    <h2 class="reveal">Cutting the cookie to your shape.</h2>
-    <ol class="pipe reveal">
-      <li><h3>We talk</h3><p>Where your information lives today, what customers ask over and over, what your crew calls you about.</p></li>
-      <li><h3>I connect and load it</h3><p>Hook it up to your booking app, point-of-sale or spreadsheet. Load your services, prices, hours and rules. Enter the owner and crew numbers.</p></li>
-      <li><h3>I test it on your real questions</h3><p>Before any customer sees it, it runs against the questions your business actually gets, including people trying to see things they shouldn't.</p></li>
-      <li><h3>Two weeks of tuning</h3><p>It goes live, I watch every hand-off and fix what's off. The monthly fee covers this kind of care from then on.</p></li>
-    </ol>
-  </div>
-</section>
-
-<section class="band last">
-  <div class="wrap">
-    <p class="eyebrow tag reveal">Next step</p>
-    <h2 class="reveal">Fifteen minutes, your questions.</h2>
-    <p class="band-lede reveal">I'll show you the live demo and you try to break it. Then you tell me what your customers ask most and we'll see which level fits. If none of them do, I'll tell you.</p>
-    <p class="fine reveal">Tyrese Chatman · tyycc.com</p>
-  </div>
-</section>
-</main>
-
-<footer class="foot"><span>Built by Tyrese Chatman</span><span><a href="../" style="color:inherit">tyycc.com/cc</a></span></footer>
-<script src="../cc.js"></script>
+  </footer>
 </body>
 </html>
