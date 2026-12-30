@@ -65,6 +65,8 @@ for name, page in pages.items():
         if url.scheme or url.netloc:
             continue
         target = unquote(url.path) or name
+        if target.startswith('/'):  # root-relative, e.g. /e/
+            target = target.lstrip('/') or 'index.html'
         if not (ROOT / target).exists():
             page.errors.append('missing file: ' + ref)
         if url.fragment and target in pages and unquote(url.fragment) not in pages[target].ids:
